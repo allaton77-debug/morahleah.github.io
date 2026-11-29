@@ -1,0 +1,15 @@
+# Lessons on the home page. The newest lesson goes at the top.
+# To add a lesson: upload the file (for example purim.html), then copy 5 lines below and change them.
+# icon can be: hanukkah, bag, book, star
+
+- title: Hanukkah
+  url: /hanukkah
+  text: The Hanukkah story, candles, dreidel and donuts. 7 games.
+  color: "#16297a"
+  icon: hanukkah
+
+- title: Black Friday
+  url: /black-friday
+  text: Shopping words — gadgets, clothes and food. 6 games.
+  color: "#151515"
+  icon: bag

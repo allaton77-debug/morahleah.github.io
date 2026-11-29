@@ -1,0 +1,26 @@
+---
+layout: default
+nav: lessons
+---
+<section class="hero">
+ <h1>Cartoons, words and games for English lessons</h1>
+ <p>Choose a lesson and start!</p>
+</section>
+<div class="grid">
+{% for l in site.data.lessons %}
+ <a class="card" href="{{ l.url | relative_url }}">
+  <div class="pic" style="background:{{ l.color | default: '#2346b8' }}">{% assign ic = l.icon | default: 'book' %}{% include icons/{{ ic }}.svg %}</div>
+  <div class="txt"><h2>{{ l.title }}</h2><p>{{ l.text }}</p><div class="go">Start →</div></div>
+ </a>
+{% endfor %}
+</div>
+{% if site.posts.size > 0 %}
+<section class="latest">
+ <h2>From the blog</h2>
+ <ul class="posts">
+ {% for post in site.posts limit:3 %}
+  <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a><span>{{ post.date | date: "%-d %b %Y" }}</span></li>
+ {% endfor %}
+ </ul>
+</section>
+{% endif %}

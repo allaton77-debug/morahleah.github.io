@@ -1,0 +1,6 @@
+title: English with Morah Leah
+description: Cartoons, words and games for English lessons — plus ideas for teachers.
+permalink: /blog/:title/
+markdown: kramdown
+exclude:
+  - INSTRUCTIONS-RU.txt
