@@ -2,6 +2,12 @@
 # To add a lesson: upload the file (for example purim.html), then copy 5 lines below and change them.
 # icon can be: hanukkah, bag, house, letters, book, star
 
+- title: Word Quest
+  url: https://strange-word-quest-go.base44.app
+  text: A word game made with Base44.
+  color: "#7b52d6"
+  icon: star
+
 - title: Hanukkah
   url: /hanukkah
   text: The Hanukkah story, candles, dreidel and donuts. 7 games.
