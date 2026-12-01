@@ -1,6 +1,6 @@
 # Lessons on the home page. The newest lesson goes at the top.
 # To add a lesson: upload the file (for example purim.html), then copy 5 lines below and change them.
-# icon can be: hanukkah, bag, book, star
+# icon can be: hanukkah, bag, house, letters, book, star
 
 - title: Hanukkah
   url: /hanukkah
@@ -13,3 +13,21 @@
   text: Shopping words — gadgets, clothes and food. 6 games.
   color: "#151515"
   icon: bag
+
+- title: Rooms in a House
+  url: /house-words
+  text: 23 house words with pictures — look, match and complete sentences.
+  color: "#2f7fd0"
+  icon: house
+
+- title: "Amazing Houses: Words"
+  url: /amazing-houses
+  text: Unit 1 vocabulary — English–Hebrew matching and sentences.
+  color: "#e2574c"
+  icon: house
+
+- title: Read and Tap
+  url: /read-and-tap
+  text: "Reading practice: ch, sh, th, magic e, -tion, -oy. 5 tasks."
+  color: "#2a9d8f"
+  icon: letters
