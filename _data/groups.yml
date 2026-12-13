@@ -1,0 +1,18 @@
+# Sections on the home page, in this order.
+# To add a section: copy 2 lines and change them. id is short, with no spaces.
+# Then in lessons.yml give each game a line like:  group: grade7
+
+- id: grade6
+  title: Grade 6
+
+- id: grade7
+  title: Grade 7
+
+- id: grade8
+  title: Grade 8
+
+- id: holidays
+  title: Holidays
+
+- id: reading
+  title: Reading

@@ -6,14 +6,39 @@ nav: lessons
  <h1>Cartoons, words and games for English lessons</h1>
  <p>Choose a lesson and start!</p>
 </section>
-<div class="grid">
-{% for l in site.data.lessons %}
- <a class="card" href="{{ l.url | relative_url }}">
-  <div class="pic" style="background:{{ l.color | default: '#2346b8' }}">{% assign ic = l.icon | default: 'book' %}{% include icons/{{ ic }}.svg %}</div>
-  <div class="txt"><h2>{{ l.title }}</h2><p>{{ l.text }}</p><div class="go">Start →</div></div>
- </a>
+{% assign ungrouped = "" | split: "" %}{% for l in site.data.lessons %}{% unless l.group %}{% assign ungrouped = ungrouped | push: l %}{% endunless %}{% endfor %}
+<nav class="jump">
+{% for g in site.data.groups %}<a href="#{{ g.id }}">{{ g.title }}</a>{% endfor %}
+{% if ungrouped.size > 0 %}<a href="#more">More games</a>{% endif %}
+</nav>
+{% for g in site.data.groups %}
+{% assign items = site.data.lessons | where: "group", g.id %}
+<section class="group" id="{{ g.id }}">
+ <h2 class="group-title">{{ g.title }}</h2>
+ <div class="grid">
+ {% for l in items %}
+  <a class="card" href="{{ l.url | relative_url }}">
+   <div class="pic" style="background:{{ l.color | default: '#2346b8' }}">{% assign ic = l.icon | default: 'book' %}{% include icons/{{ ic }}.svg %}</div>
+   <div class="txt"><h2>{{ l.title }}</h2><p>{{ l.text }}</p><div class="go">Start →</div></div>
+  </a>
+ {% endfor %}
+ </div>
+ {% if items.size == 0 %}<p class="soon">New games are coming soon!</p>{% endif %}
+</section>
 {% endfor %}
-</div>
+{% if ungrouped.size > 0 %}
+<section class="group" id="more">
+ <h2 class="group-title">More games</h2>
+ <div class="grid">
+ {% for l in ungrouped %}
+  <a class="card" href="{{ l.url | relative_url }}">
+   <div class="pic" style="background:{{ l.color | default: '#2346b8' }}">{% assign ic = l.icon | default: 'book' %}{% include icons/{{ ic }}.svg %}</div>
+   <div class="txt"><h2>{{ l.title }}</h2><p>{{ l.text }}</p><div class="go">Start →</div></div>
+  </a>
+ {% endfor %}
+ </div>
+</section>
+{% endif %}
 {% if site.posts.size > 0 %}
 <section class="latest">
  <h2>From the blog</h2>
