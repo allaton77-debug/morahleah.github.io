@@ -3,6 +3,13 @@
 # icon can be: hanukkah, bag, house, letters, book, star
 # group: which section the game is in (see groups.yml). No group line = "More games".
 
+- title: Momo the Hungry Monster
+  group: grade7
+  url: /hungry-monster
+  text: "A food cartoon, then listen and feed Momo, then questions."
+  color: "#3f9b4f"
+  icon: star
+
 - title: Food Words
   group: grade7
   url: /food
