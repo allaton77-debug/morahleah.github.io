@@ -1,0 +1,88 @@
+# Lessons on the home page. The newest lesson goes at the top.
+# To add a lesson: upload the file (for example purim.html), then copy 5 lines below and change them.
+# icon can be: hanukkah, bag, house, letters, book, star
+# group: which section the game is in (see groups.yml). No group line = "More games".
+
+- title: Momo the Hungry Monster
+  group: grade7
+  url: /hungry-monster
+  text: "A food cartoon, then listen and feed Momo, then questions."
+  color: "#3f9b4f"
+  icon: star
+
+- title: Food Words
+  group: grade7
+  url: /food
+  text: "15 food words: pictures, Hebrew, sentences and a shopping game."
+  color: "#e0712b"
+  icon: bag
+
+- title: "Noa's Amazing House: Worksheet"
+  group: grade6
+  url: /printables/noas-house-worksheet.pdf
+  text: "Printable PDF: word bank with Hebrew, the story with blanks, true or false."
+  color: "#5b6478"
+  icon: book
+
+- title: "Noa's Amazing House"
+  group: grade6
+  url: /my-house-story
+  text: "A story to read: fill in the house words, then true or false."
+  color: "#2e9a5a"
+  icon: book
+
+- title: Word Wiz
+  group: grade6
+  url: https://meticulous-word-wiz-play.base44.app
+  text: A word game made with Base44.
+  color: "#2e9a5a"
+  icon: star
+
+- title: Word Quest
+  group: grade8
+  url: https://strange-word-quest-go.base44.app
+  text: A word game made with Base44.
+  color: "#7b52d6"
+  icon: star
+
+- title: Hanukkah
+  group: holidays
+  url: /hanukkah
+  text: The Hanukkah story, candles, dreidel and donuts. 7 games.
+  color: "#16297a"
+  icon: hanukkah
+
+- title: Black Friday
+  group: holidays
+  url: /black-friday
+  text: Shopping words — gadgets, clothes and food. 6 games.
+  color: "#151515"
+  icon: bag
+
+- title: Superhero Lost & Found
+  group: grade6
+  url: /superheroes
+  text: "Possessive 's: return lost things to the superheroes, then build phrases."
+  color: "#e2464b"
+  icon: star
+
+- title: Rooms in a House
+  group: grade6
+  url: /house-words
+  text: 23 house words with pictures — look, match and complete sentences.
+  color: "#2f7fd0"
+  icon: house
+
+- title: "Amazing Houses: Words"
+  group: grade6
+  url: /amazing-houses
+  text: Unit 1 vocabulary — English–Hebrew matching and sentences.
+  color: "#e2574c"
+  icon: house
+
+- title: Read and Tap
+  group: reading
+  url: /read-and-tap
+  text: "Reading practice: ch, sh, th, magic e, -tion, -oy. 5 tasks."
+  color: "#2a9d8f"
+  icon: letters

@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Momo the Hungry Monster · English with Morah Leah</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@500;700&display=swap">
+<style>
+/* Part 1 is a cartoon with captions and a voice. Part 2: listen and feed Momo. Part 3: questions about the cartoon. */
+:root{
+  --bg:#f1f8ee; --card:#ffffff; --ink:#22302a; --muted:#5e6f66;
+  --main:#3f9b4f; --accent:#e0712b; --sun:#f3b52f; --bad:#d9463c;
+  --tile:#eef6ea; --line:#cfe3c8; --good-bg:#e1f5e8; --bad-bg:#fde6e4; --sky:#d9efff;
+  --display:"Fredoka","Rubik",system-ui,sans-serif; --heb:"Rubik","Arial Hebrew",Arial,sans-serif;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#141c17; --card:#1d2822; --ink:#eef6f0; --muted:#a9bcb0; --main:#6fd17f; --accent:#ff9a5a;
+  --tile:#26332b; --line:#3a4d41; --good-bg:#1d3d2c; --bad-bg:#47252a; --sky:#203448}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 var(--display)}
+.wrap{max-width:720px;margin:0 auto;padding:16px 16px 40px;display:flex;flex-direction:column;gap:14px}
+.home{align-self:flex-start;color:var(--main);font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.brand{display:flex;justify-content:space-between;color:var(--muted);font-size:.95rem}
+.brand b{color:var(--accent)}
+h1{font-weight:700;font-size:2rem;line-height:1.1;margin:0}
+h1 span{color:var(--main)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tab{font:600 1rem var(--display);min-height:48px;padding:4px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tab[aria-current="true"]{background:var(--main);border-color:var(--main);color:#fff}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:12px}
+/* the cartoon "screen" */
+.scene{position:relative;aspect-ratio:16/11;border-radius:18px;overflow:hidden;background:linear-gradient(var(--sky) 72%,#9fd48a 72%)}
+.monster{position:absolute;left:4%;bottom:4%;width:46%}
+.monster svg{width:100%;height:auto;display:block;transform-origin:50% 100%}
+.monster.chew svg{animation:chew .25s ease-in-out 4}
+.monster.no svg{animation:no .2s ease-in-out 4}
+.monster.rumble svg{animation:rumble .12s linear 8}
+@keyframes chew{50%{transform:scale(1.04,.94)}}
+@keyframes no{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+@keyframes rumble{25%{transform:translate(-3px,1px)}75%{transform:translate(3px,-1px)}}
+.bubble{position:absolute;right:4%;top:6%;max-width:50%;background:#fff;color:#22302a;border:3px solid #22302a;border-radius:18px;padding:6px 12px;font-weight:700;font-size:clamp(15px,3.6vw,22px);line-height:1.25}
+.bubble:empty{display:none}
+.food{position:absolute;font-size:clamp(30px,8vw,52px);line-height:1;transition:left .8s ease-in,top .8s ease-in,transform .8s ease-in,opacity .3s;pointer-events:none}
+.food.eaten{transform:scale(.2);opacity:0}
+.sun{position:absolute;right:5%;bottom:30%;font-size:clamp(28px,7vw,46px)}
+.caption{font-size:1.3rem;font-weight:600;text-align:center;min-height:3.2em;display:flex;align-items:center;justify-content:center}
+.dots{display:flex;gap:6px;justify-content:center}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--main)}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{font:600 1.1rem var(--display);min-height:50px;padding:8px 20px;border-radius:14px;border:0;background:var(--sun);color:#22302a;cursor:pointer}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.progress{height:10px;background:var(--tile);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--main);transition:width .3s}
+.hint{margin:0;color:var(--muted)}
+.shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.item{font-size:2.4rem;min-height:72px;border-radius:14px;border:2px solid var(--line);background:var(--tile);cursor:pointer;display:grid;place-items:center}
+.item.bad{background:var(--bad-bg);border-color:var(--bad);animation:no .2s 2}
+.item:disabled{opacity:.35;cursor:default}
+.opts{display:grid;gap:10px}
+.opt{font:600 1.15rem var(--display);min-height:56px;padding:8px 12px;border-radius:14px;border:2px solid var(--line);background:var(--tile);color:var(--ink);cursor:pointer;text-align:left}
+.opt.good{background:var(--good-bg);border-color:var(--main)}
+.opt.bad{background:var(--bad-bg);border-color:var(--bad);animation:no .2s 2}
+.opt:disabled{cursor:default}
+.q{font-size:1.4rem;font-weight:600;text-align:center;margin:0}
+.end{text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
+.stars{font-size:2.4rem;letter-spacing:.12em}
+footer{text-align:center;color:var(--muted);font-size:.9rem}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="home" href="/">← All lessons</a>
+  <div class="brand"><span><b>Morah Leah</b> · Cartoon and Games</span><span>Grade 7 · Food</span></div>
+  <h1>Momo the <span>Hungry Monster</span></h1>
+  <div class="tabs">
+    <button class="tab" data-m="0">1 · Cartoon</button>
+    <button class="tab" data-m="1">2 · Feed Momo</button>
+    <button class="tab" data-m="2">3 · Questions</button>
+  </div>
+  <section class="card" id="stage" aria-live="polite"></section>
+  <footer>Morah Leah</footer>
+</div>
+
+<script>
+const F={bread:"🍞",candy:"🍬",cheese:"🧀",chicken:"🍗",cookies:"🍪",cucumbers:"🥒",eggs:"🥚",fruit:"🍎",juice:"🧃",meat:"🥩",milk:"🥛",rice:"🍚",soup:"🍲",tomatoes:"🍅",vegetables:"🥦"};
+const WORDS=Object.keys(F);
+const $=s=>document.querySelector(s), stage=$("#stage");
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const stars=(n,m)=>n/m>=.9?"⭐⭐⭐":n/m>=.6?"⭐⭐":"⭐";
+// Speak and resolve when done (with a time limit, in case the device has no voice).
+function say(t,rate=.85){return new Promise(res=>{
+  const limit=setTimeout(res,600+t.length*75);
+  try{if(!("speechSynthesis" in window))return;const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=rate;
+    u.onend=()=>{clearTimeout(limit);res()};speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}})}
+function hush(){try{speechSynthesis.cancel()}catch(e){}}
+
+// Momo: an original round monster. The mouth has two shapes: closed smile and open.
+const MOMO=`<svg viewBox="0 0 200 210" aria-hidden="true">
+ <path d="M58 40 L48 8 L76 30Z M142 40 L152 8 L124 30Z" fill="#f3b52f" stroke="#22302a" stroke-width="4" stroke-linejoin="round"/>
+ <ellipse cx="100" cy="120" rx="88" ry="84" fill="#7ac943" stroke="#22302a" stroke-width="5"/>
+ <ellipse cx="100" cy="150" rx="52" ry="42" fill="#a6de74"/>
+ <circle cx="70" cy="88" r="20" fill="#fff" stroke="#22302a" stroke-width="4"/><circle cx="130" cy="88" r="20" fill="#fff" stroke="#22302a" stroke-width="4"/>
+ <circle class="pupil" cx="74" cy="90" r="8" fill="#22302a"/><circle class="pupil" cx="134" cy="90" r="8" fill="#22302a"/>
+ <g id="closed"><path d="M66 128 Q100 156 134 128" fill="none" stroke="#22302a" stroke-width="5" stroke-linecap="round"/></g>
+ <g id="open" style="display:none"><ellipse cx="100" cy="136" rx="34" ry="26" fill="#5b1d2a" stroke="#22302a" stroke-width="5"/><ellipse cx="100" cy="150" rx="18" ry="9" fill="#ff7a8a"/><path d="M80 114 l6 10 l6 -10 M108 114 l6 10 l6 -10" fill="#fff"/></g>
+ <path d="M30 196 q10 -14 22 0 M148 196 q10 -14 22 0" fill="#7ac943" stroke="#22302a" stroke-width="4"/>
+</svg>`;
+function sceneHTML(){return `<div class="scene" id="scene"><div class="sun" id="sun"></div><div class="monster" id="momo">${MOMO}</div><div class="bubble" id="bubble"></div></div>`}
+function mouth(open){$("#open").style.display=open?"":"none";$("#closed").style.display=open?"none":""}
+function anim(cls,ms){const m=$("#momo");m.classList.remove("chew","no","rumble");void m.offsetWidth;m.classList.add(cls);setTimeout(()=>m.classList.remove(cls),ms)}
+// Make a food appear on the right, then fly into Momo's mouth.
+async function feed(list,gap=350){
+  const sc=$("#scene");if(!sc)return;mouth(true);
+  const els=list.map((w,i)=>{const e=document.createElement("div");e.className="food";e.textContent=F[w]||w;
+    e.style.left=(62+(i%3)*12)+"%";e.style.top=(50+Math.floor(i/3)*16)+"%";sc.appendChild(e);return e});
+  await wait(700);
+  for(const e of els){e.style.left="22%";e.style.top="56%";e.classList.add("eaten");await wait(gap)}
+  await wait(600);els.forEach(e=>e.remove());mouth(false);anim("chew",1000);
+}
+
+let mode=0, run=0; // run changes when the user leaves a mode, so old animations stop
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>start(+b.dataset.m));
+function start(m){mode=m;run++;hush();document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-current",+b.dataset.m===m));[cartoon,feedGame,questions][m]()}
+
+// ---------- Part 1: cartoon ----------
+const SCENES=[
+ {t:"This is Momo. Momo is a monster. Momo is very, very hungry!",act:async()=>{anim("rumble",1000);$("#bubble").textContent="I'm hungry!"}},
+ {t:"For breakfast, Momo eats bread, cheese and eggs.",act:()=>feed(["bread","cheese","eggs"])},
+ {t:"He drinks milk and orange juice.",act:()=>feed(["milk","juice"])},
+ {t:"For lunch, Momo eats chicken with rice.",act:()=>feed(["chicken","rice"])},
+ {t:"He eats vegetables, too: tomatoes and cucumbers. Yummy!",act:async()=>{await feed(["tomatoes","cucumbers","vegetables"]);$("#bubble").textContent="Yummy!"}},
+ {t:"When it is cold outside, Momo eats hot soup.",act:async()=>{$("#sun").textContent="❄️";await feed(["soup"])}},
+ {t:"Momo loves cookies and candy. But too much candy is bad for his teeth!",act:async()=>{await feed(["cookies","candy","candy","candy"],250);$("#bubble").textContent="Ouch! My teeth! 🦷"}},
+ {t:"For dinner, Momo eats meat and fruit. Now Momo is full. Good night, Momo!",act:async()=>{await feed(["meat","fruit"]);$("#sun").textContent="🌙";$("#bubble").textContent="Good night! 😴"}}
+];
+let sc=0;
+function cartoon(){
+  stage.innerHTML=`${sceneHTML()}<div class="caption" id="cap">Press ▶ to watch the cartoon.</div>
+   <div class="dots">${SCENES.map((_,i)=>`<i data-i="${i}"></i>`).join("")}</div>
+   <div class="row"><button class="btn ghost" id="prev" aria-label="Back">⏮</button><button class="btn" id="play">▶ Play</button><button class="btn ghost" id="nextS" aria-label="Next">⏭</button></div>`;
+  sc=0;dots();$("#sun").textContent="☀️";
+  $("#play").onclick=()=>{playFrom(sc,true)};
+  $("#prev").onclick=()=>playFrom(Math.max(0,sc-1),false);
+  $("#nextS").onclick=()=>playFrom(Math.min(SCENES.length-1,sc+1),false);
+}
+function dots(){document.querySelectorAll(".dots i").forEach(d=>d.classList.toggle("on",+d.dataset.i<=sc))}
+async function playFrom(i,auto){
+  const my=++run;hush();
+  for(sc=i;sc<SCENES.length;sc++){
+    if(my!==run)return;dots();
+    const s=SCENES[sc];$("#bubble").textContent="";$("#cap").textContent=s.t;
+    if(sc!==5&&sc!==7)$("#sun").textContent="☀️";if(sc===7)$("#sun").textContent="🌆";
+    await Promise.all([say(s.t),s.act()]);
+    if(my!==run)return;await wait(900);
+    if(!auto)return;
+  }
+  if(my!==run)return;sc=SCENES.length-1;
+  $("#cap").innerHTML="The end! Now play <b>Feed Momo</b>.";
+  $("#play").textContent="↺ Watch again";$("#play").onclick=()=>{$("#play").textContent="▶ Play";playFrom(0,true)};
+}
+
+// ---------- Part 2: listen and feed Momo ----------
+function feedGame(){
+  const one=shuf(WORDS).slice(0,7).map(w=>[w]);
+  const two=shuf(WORDS).slice(0,6);const pairs=[[two[0],two[1]],[two[2],two[3]],[two[4],two[5]]];
+  const rounds=[...one,...pairs];let r=0,first=0;const my=run;
+  const next=async()=>{
+    if(my!==run)return;
+    if(r>=rounds.length){stage.innerHTML=`<div class="end"><div class="stars">${stars(first,rounds.length)}</div><h2 style="margin:0">Momo is full! Thank you!</h2><p style="margin:0">First try: ${first} of ${rounds.length}</p><div class="row"><button class="btn" id="again">Play again</button><button class="btn ghost" id="nx">Questions →</button></div></div>`;
+      $("#again").onclick=()=>start(1);$("#nx").onclick=()=>start(2);return}
+    const want=rounds[r],got=new Set();let tried=false;
+    const shelf=shuf([...want,...shuf(WORDS.filter(w=>!want.includes(w))).slice(0,8-want.length)]);
+    const phrase=want.length===1?`I want ${want[0]}, please!`:`I want ${want[0]} and ${want[1]}, please!`;
+    stage.innerHTML=`<div class="progress"><i style="width:${r/rounds.length*100}%"></i></div>${sceneHTML()}
+      <p class="hint">Listen to Momo. What does he want? Tap the food.</p>
+      <div class="row"><button class="btn ghost" id="hear">🔊 Listen again</button><button class="btn ghost" id="show">👀 Show the words</button></div>
+      <div class="shelf">${shelf.map(w=>`<button class="item" data-w="${w}" aria-label="${w}">${F[w]}</button>`).join("")}</div>`;
+    $("#sun").textContent="☀️";$("#bubble").textContent="🔊 . . .";
+    $("#hear").onclick=()=>say(phrase);
+    $("#show").onclick=()=>{$("#bubble").textContent=phrase};
+    stage.querySelectorAll(".item").forEach(b=>b.onclick=async()=>{
+      const w=b.dataset.w;
+      if(want.includes(w)&&!got.has(w)){got.add(w);b.disabled=true;say(w);await feed([w]);
+        if(got.size===want.length){if(!tried)first++;$("#bubble").textContent="Yum! Thank you! 😋";await say("Yum! Thank you!");await wait(500);r++;next()}}
+      else if(!want.includes(w)){tried=true;b.classList.add("bad");anim("no",900);$("#bubble").textContent=`No ${w}, thank you!`;say(`No ${w}, thank you!`);setTimeout(()=>b.classList.remove("bad"),500)}
+    });
+    await wait(300);if(my===run)say(phrase);
+  };next();
+}
+
+// ---------- Part 3: questions about the cartoon ----------
+const QS=[
+ {q:"What does Momo eat for breakfast?",a:"🍞 🧀 🥚 bread, cheese and eggs",o:["🍗 🍚 chicken and rice","🍪 🍬 cookies and candy"]},
+ {q:"What does Momo drink?",a:"🥛 🧃 milk and orange juice",o:["🍲 soup","🍅 tomato juice"]},
+ {q:"What does Momo eat with chicken?",a:"🍚 rice",o:["🍬 candy","🥚 eggs"]},
+ {q:"When does Momo eat hot soup?",a:"❄️ When it is cold outside",o:["☀️ When it is hot outside","🌙 Every night"]},
+ {q:"Why is too much candy bad for Momo?",a:"🦷 It is bad for his teeth",o:["🥶 It is very cold","🟢 It makes him green"]},
+ {q:"What does Momo eat for dinner?",a:"🥩 🍎 meat and fruit",o:["🍞 bread and cheese","🥒 cucumbers and milk"]},
+ {q:"Which ones are vegetables?",a:"🍅 🥒 tomatoes and cucumbers",o:["🍪 🍬 cookies and candy","🍗 🥩 chicken and meat"]}
+];
+function questions(){
+  let i=0,first=0;const my=run;
+  const go=()=>{
+    if(my!==run)return;
+    if(i>=QS.length){stage.innerHTML=`<div class="end"><div class="stars">${stars(first,QS.length)}</div><h2 style="margin:0">Super! You know Momo!</h2><p style="margin:0">First try: ${first} of ${QS.length}</p><div class="row"><button class="btn" id="again">Play again</button><button class="btn ghost" id="cart">Watch the cartoon</button></div></div>`;
+      $("#again").onclick=()=>start(2);$("#cart").onclick=()=>start(0);return}
+    const q=QS[i];let tried=false;
+    stage.innerHTML=`<div class="progress"><i style="width:${i/QS.length*100}%"></i></div>
+      <p class="hint">Remember the cartoon?</p><p class="q">${q.q}</p>
+      <div class="opts">${shuf([q.a,...q.o]).map(o=>`<button class="opt">${o}</button>`).join("")}</div>
+      <div class="row"><button class="btn ghost" id="hear">🔊 Listen</button></div>`;
+    $("#hear").onclick=()=>say(q.q);say(q.q);
+    stage.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+      if(b.textContent===q.a){if(!tried)first++;b.classList.add("good");stage.querySelectorAll(".opt").forEach(x=>x.disabled=true);say("Yes!");setTimeout(()=>{i++;go()},1300)}
+      else{tried=true;b.classList.add("bad");b.disabled=true}
+    });
+  };go();
+}
+start(0);
+</script>
+</body>
+</html>
