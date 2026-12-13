@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Noa's House: A Story Game · English with Morah Leah</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@500;700&display=swap">
+<style>
+/* One column. Part 1: a story that grows as the child fills each blank. Part 2: true/false about the story. */
+:root{
+  --bg:#eaf4fb; --card:#ffffff; --ink:#1d2a44; --muted:#5d6b85;
+  --sky:#2f7fd0; --roof:#d9563c; --grass:#2e9a5a; --sun:#f3b52f;
+  --tile:#f3f7fc; --line:#c9d8ea; --good-bg:#e1f5e8; --bad-bg:#fde6e4;
+  --display:"Fredoka","Rubik",system-ui,sans-serif;
+  --heb:"Rubik","Arial Hebrew",Arial,sans-serif;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#121a28; --card:#1b2638; --ink:#eef3fb; --muted:#a6b3c9;
+  --sky:#6fb3f0; --roof:#ff8a6e; --grass:#5fd18e; --sun:#ffcf5c;
+  --tile:#223149; --line:#38506f; --good-bg:#1d3d2c; --bad-bg:#47252a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 var(--display)}
+.wrap{max-width:720px;margin:0 auto;padding:16px 16px 40px;display:flex;flex-direction:column;gap:14px}
+.home{align-self:flex-start;color:var(--sky);font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.brand{display:flex;justify-content:space-between;color:var(--muted);font-size:.95rem}
+.brand b{color:var(--roof)}
+h1{font-weight:700;font-size:2rem;line-height:1.1;margin:0;text-wrap:balance}
+h1 span{color:var(--sky)}
+.tabs{display:flex;gap:8px}
+.tab{flex:1;font:600 1.05rem var(--display);min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tab[aria-current="true"]{background:var(--sky);border-color:var(--sky);color:#fff}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.progress{height:10px;background:var(--tile);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--grass);transition:width .3s}
+.story{font-size:1.15rem;line-height:1.9;max-height:300px;overflow:auto;padding:12px 14px;background:var(--tile);border-radius:16px}
+.story p{margin:0 0 4px}
+.story .done{color:var(--muted)}
+.fill{font-weight:700;color:var(--grass);border-bottom:3px solid var(--grass);padding:0 2px}
+.now{font-size:1.4rem;line-height:1.6;font-weight:600}
+.blank{display:inline-block;min-width:110px;border-bottom:3px dashed var(--sun);text-align:center;color:var(--sun)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.opt{font:600 1.2rem var(--display);min-height:56px;padding:8px 12px;border-radius:14px;border:2px solid var(--line);background:var(--tile);color:var(--ink);cursor:pointer;transition:transform .1s}
+.opt:active{transform:scale(.97)}
+.opt.good{background:var(--good-bg);border-color:var(--grass)}
+.opt.bad{background:var(--bad-bg);border-color:var(--roof);animation:shake .3s}
+.opt:disabled{cursor:default}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.heb{font-family:var(--heb);color:var(--muted);font-size:1.05rem;min-height:1.6em;text-align:center}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{font:600 1.1rem var(--display);min-height:50px;padding:8px 22px;border-radius:14px;border:0;background:var(--sun);color:#1d2a44;cursor:pointer}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.end{text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
+.stars{font-size:2.4rem;letter-spacing:.12em}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+footer{text-align:center;color:var(--muted);font-size:.9rem}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="home" href="/">← All lessons</a>
+  <div class="brand"><span><b>Morah Leah</b> · Reading Game</span><span>Grade 6 · House</span></div>
+  <h1>Noa's <span>Amazing House</span></h1>
+  <div class="tabs">
+    <button class="tab" id="t1" aria-current="true">1 · Read the story</button>
+    <button class="tab" id="t2" aria-current="false">2 · True or false?</button>
+  </div>
+  <section class="card" id="stage" aria-live="polite"></section>
+  <footer>Morah Leah</footer>
+</div>
+
+<script>
+// Story sentences. Text uses ___ for the blank. a = answer, o = wrong options, he = Hebrew for the answer.
+const STORY=[
+ {t:"Hi! My name is Noa. I live in a little ___ near Jerusalem.",a:"village",o:["kitchen","stairs"],he:"כפר"},
+ {t:"My house is on a green ___.",a:"hill",o:["floor","bathroom"],he:"גבעה"},
+ {t:"There is a ___ on the door. It says: “Welcome!”",a:"sign",o:["roof","gym"],he:"שלט"},
+ {t:"We come into the house through the ___.",a:"entrance",o:["attic","swimming pool"],he:"כניסה"},
+ {t:"The ___ is long and narrow. It goes to all the rooms.",a:"hallway",o:["backyard","garage"],he:"מסדרון"},
+ {t:"We watch TV in the ___.",a:"living room",o:["laundry room","attic"],he:"סלון"},
+ {t:"Mom cooks dinner in the ___.",a:"kitchen",o:["bedroom","gym"],he:"מטבח"},
+ {t:"We eat dinner together in the ___.",a:"dining room",o:["swimming pool","basement"],he:"פינת אוכל"},
+ {t:"I walk up the ___ to my room.",a:"stairs",o:["floor","sign"],he:"מדרגות"},
+ {t:"My room is ___, on the second floor.",a:"upstairs",o:["downstairs","outside"],he:"בקומה העליונה"},
+ {t:"My bed is in my ___.",a:"bedroom",o:["garage","kitchen"],he:"חדר שינה"},
+ {t:"I brush my teeth in the ___.",a:"bathroom",o:["living room","hallway"],he:"חדר אמבטיה"},
+ {t:"My little brother plays with his toys in the ___.",a:"kids’ room",o:["laundry room","attic"],he:"חדר ילדים"},
+ {t:"Dad works on his computer in the ___.",a:"home office",o:["swimming pool","backyard"],he:"חדר עבודה"},
+ {t:"Mom runs and jumps in the ___.",a:"gym",o:["dining room","entrance"],he:"חדר כושר"},
+ {t:"We wash our clothes in the ___.",a:"laundry room",o:["dining room","hallway"],he:"חדר כביסה"},
+ {t:"Old boxes are in the ___, under the roof.",a:"attic",o:["basement","entrance"],he:"עליית גג"},
+ {t:"It is dark and cold in the ___, under the house.",a:"basement",o:["attic","roof"],he:"מרתף"},
+ {t:"Dad's car sleeps in the ___.",a:"garage",o:["bathroom","kids’ room"],he:"מוסך"},
+ {t:"Behind the house, there is a ___ with grass and flowers.",a:"backyard",o:["hallway","stairs"],he:"חצר"},
+ {t:"In summer, we swim in the ___.",a:"swimming pool",o:["kitchen","sign"],he:"בריכת שחייה"},
+ {t:"In front of the house there is a ___. Cars drive on it.",a:"road",o:["roof","attic"],he:"כביש"},
+ {t:"Across the road, there is an ___ house.",a:"amazing",o:["narrow","little"],he:"מדהים"},
+ {t:"It is ___! The roof is on the ground, and the floor is on top!",a:"upside-down",o:["inside","wide"],he:"הפוך"},
+ {t:"I love my house. I love the ___ village!",a:"whole",o:["over","side"],he:"כל"}
+];
+// True/false statements about the finished story.
+const TF=[
+ {t:"Noa lives in a big city.",a:false,why:"She lives in a little village."},
+ {t:"Noa's house is on a hill.",a:true,why:"Yes, on a green hill."},
+ {t:"The hallway is wide.",a:false,why:"The hallway is long and narrow."},
+ {t:"Noa's room is downstairs.",a:false,why:"Her room is upstairs."},
+ {t:"Mom cooks dinner in the kitchen.",a:true,why:"Yes, in the kitchen."},
+ {t:"Old boxes are in the basement.",a:false,why:"Old boxes are in the attic."},
+ {t:"Dad works in the home office.",a:true,why:"Yes, on his computer."},
+ {t:"The car is in the backyard.",a:false,why:"The car is in the garage."},
+ {t:"The family swims in the swimming pool in summer.",a:true,why:"Yes, in summer."},
+ {t:"The house across the road is upside-down.",a:true,why:"Yes! The roof is on the ground."}
+];
+
+const $=s=>document.querySelector(s), stage=$("#stage");
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function say(t){try{if(!("speechSynthesis" in window))return;const u=new SpeechSynthesisUtterance(t.replace(/’/g,"'").replace(/[“”]/g,""));u.lang="en-US";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+const starsFor=(n,max)=>{const r=n/max;return r>=.9?"⭐⭐⭐":r>=.6?"⭐⭐":"⭐"};
+
+let S={i:0,first:0,tried:false}, T={i:0,first:0,tried:false,order:[]};
+
+function tab(n){$("#t1").setAttribute("aria-current",n===1);$("#t2").setAttribute("aria-current",n===2);n===1?story():tf()}
+$("#t1").onclick=()=>tab(1);$("#t2").onclick=()=>tab(2);
+
+// ---- Part 1: story ----
+function story(){
+  if(S.i>=STORY.length)return storyEnd();
+  const s=STORY[S.i];
+  const doneHtml=STORY.slice(0,S.i).map(x=>`<p class="done">${esc(x.t).replace("___",`<span class="fill">${esc(x.a)}</span>`)}</p>`).join("");
+  const [pre,post]=s.t.split("___");
+  stage.innerHTML=`
+   <div class="progress" aria-hidden="true"><i style="width:${S.i/STORY.length*100}%"></i></div>
+   ${S.i?`<div class="story" id="st">${doneHtml}</div>`:`<p style="margin:0;color:var(--muted)">Read the story. Tap the right word for each blank.</p>`}
+   <div class="now">${esc(pre)}<span class="blank" id="bl">?</span>${esc(post)}</div>
+   <div class="opts">${shuf([s.a,...s.o]).map(w=>`<button class="opt" data-w="${esc(w)}">${esc(w)}</button>`).join("")}</div>
+   <div class="heb" id="he"></div>
+   <div class="row"><button class="btn ghost" id="hear">🔊 Listen</button></div>`;
+  const st=$("#st"); if(st)st.scrollTop=st.scrollHeight;
+  S.tried=false;
+  $("#hear").onclick=()=>say(s.t.replace("___","blank"));
+  stage.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    if(b.dataset.w===s.a){
+      if(!S.tried)S.first++;
+      b.classList.add("good");stage.querySelectorAll(".opt").forEach(x=>x.disabled=true);
+      $("#bl").textContent=s.a;$("#bl").className="fill";
+      $("#he").innerHTML=`${esc(s.a)} = <bdi lang="he">${esc(s.he)}</bdi>`;
+      say(s.t.replace("___",s.a));
+      setTimeout(()=>{S.i++;story()},1700);
+    }else{S.tried=true;b.classList.add("bad");b.disabled=true}
+  });
+}
+function storyEnd(){
+  stage.innerHTML=`<div class="end">
+    <div class="stars">${starsFor(S.first,STORY.length)}</div>
+    <h2 style="margin:0">Great reading!</h2>
+    <p style="margin:0">First try: ${S.first} of ${STORY.length}</p></div>
+   <div class="story">${STORY.map(x=>`<p>${esc(x.t).replace("___",`<span class="fill">${esc(x.a)}</span>`)}</p>`).join("")}</div>
+   <div class="row"><button class="btn" id="go2">Part 2 →</button><button class="btn ghost" id="again">Play again</button></div>`;
+  $("#go2").onclick=()=>tab(2);
+  $("#again").onclick=()=>{S={i:0,first:0,tried:false};story()};
+}
+
+// ---- Part 2: true or false ----
+function tf(){
+  if(!T.order.length)T.order=shuf(TF);
+  if(T.i>=T.order.length)return tfEnd();
+  const q=T.order[T.i];
+  stage.innerHTML=`
+   <div class="progress" aria-hidden="true"><i style="width:${T.i/TF.length*100}%"></i></div>
+   <p style="margin:0;color:var(--muted)">Think about Noa's story. Is it true or false?</p>
+   <div class="now">${esc(q.t)}</div>
+   <div class="tf"><button class="opt" data-v="1">✅ True</button><button class="opt" data-v="0">❌ False</button></div>
+   <div class="heb" id="why" style="direction:ltr;font-family:var(--display)"></div>
+   <div class="row"><button class="btn ghost" id="hear">🔊 Listen</button></div>`;
+  T.tried=false;
+  $("#hear").onclick=()=>say(q.t);
+  stage.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    if((b.dataset.v==="1")===q.a){
+      if(!T.tried)T.first++;
+      b.classList.add("good");stage.querySelectorAll(".opt").forEach(x=>x.disabled=true);
+      $("#why").textContent=q.why;say(q.why);
+      setTimeout(()=>{T.i++;tf()},1900);
+    }else{T.tried=true;b.classList.add("bad");b.disabled=true}
+  });
+}
+function tfEnd(){
+  stage.innerHTML=`<div class="end">
+    <div class="stars">${starsFor(T.first,TF.length)}</div>
+    <h2 style="margin:0">Well done!</h2>
+    <p style="margin:0">First try: ${T.first} of ${TF.length}</p>
+    <div class="row"><button class="btn" id="again">Play again</button><button class="btn ghost" id="back">Read the story</button></div></div>`;
+  $("#again").onclick=()=>{T={i:0,first:0,tried:false,order:[]};tf()};
+  $("#back").onclick=()=>tab(1);
+}
+story();
+</script>
+</body>
+</html>

@@ -3,6 +3,20 @@
 # icon can be: hanukkah, bag, house, letters, book, star
 # group: which section the game is in (see groups.yml). No group line = "More games".
 
+- title: "Noa's Amazing House: Worksheet"
+  group: grade6
+  url: /printables/noas-house-worksheet.pdf
+  text: "Printable PDF: word bank with Hebrew, the story with blanks, true or false."
+  color: "#5b6478"
+  icon: book
+
+- title: "Noa's Amazing House"
+  group: grade6
+  url: /my-house-story
+  text: "A story to read: fill in the house words, then true or false."
+  color: "#2e9a5a"
+  icon: book
+
 - title: Word Wiz
   group: grade6
   url: https://meticulous-word-wiz-play.base44.app
