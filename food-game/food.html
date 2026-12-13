@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Food Words · English with Morah Leah</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@500;700&display=swap">
+<style>
+/* One column, four practice modes as tabs, big tap targets for phones. */
+:root{
+  --bg:#fff6ec; --card:#ffffff; --ink:#2a2233; --muted:#6b6175;
+  --main:#e0712b; --good:#2e9a5a; --bad:#d9463c; --sun:#f3b52f;
+  --tile:#fdf1e4; --line:#efd9c2; --good-bg:#e1f5e8; --bad-bg:#fde6e4;
+  --display:"Fredoka","Rubik",system-ui,sans-serif;
+  --heb:"Rubik","Arial Hebrew",Arial,sans-serif;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#1a1520; --card:#251e2c; --ink:#f4eefa; --muted:#b5a9c2;
+  --main:#ff9a5a; --good:#5fd18e; --bad:#ff7a6e; --sun:#ffcf5c;
+  --tile:#30273a; --line:#4a3e57; --good-bg:#1d3d2c; --bad-bg:#47252a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 var(--display)}
+.wrap{max-width:720px;margin:0 auto;padding:16px 16px 40px;display:flex;flex-direction:column;gap:14px}
+.home{align-self:flex-start;color:var(--main);font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.brand{display:flex;justify-content:space-between;color:var(--muted);font-size:.95rem}
+.brand b{color:var(--main)}
+h1{font-weight:700;font-size:2rem;line-height:1.1;margin:0}
+h1 span{color:var(--main)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.tab{font:600 .95rem var(--display);min-height:48px;padding:4px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tab[aria-current="true"]{background:var(--main);border-color:var(--main);color:#fff}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.progress{height:10px;background:var(--tile);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--good);transition:width .3s}
+.hint{margin:0;color:var(--muted)}
+.big{font-size:5.5rem;text-align:center;line-height:1.15}
+.now{font-size:1.4rem;line-height:1.6;font-weight:600;text-align:center}
+.he{font-family:var(--heb)}
+.blank{display:inline-block;min-width:100px;border-bottom:3px dashed var(--sun);color:var(--sun)}
+.fill{color:var(--good);border-bottom:3px solid var(--good)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.opt{font:600 1.2rem var(--display);min-height:56px;padding:8px 10px;border-radius:14px;border:2px solid var(--line);background:var(--tile);color:var(--ink);cursor:pointer;transition:transform .1s}
+.opt:active{transform:scale(.97)}
+.opt.good{background:var(--good-bg);border-color:var(--good)}
+.opt.bad{background:var(--bad-bg);border-color:var(--bad);animation:shake .3s}
+.opt:disabled{cursor:default}
+.opt.he{font-family:var(--heb)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cols div{display:flex;flex-direction:column;gap:10px}
+.opt.sel{border-color:var(--main);background:var(--card);box-shadow:0 0 0 3px var(--main) inset}
+.opt.gone{visibility:hidden}
+.list{background:var(--tile);border-radius:16px;padding:12px 16px;font-size:1.25rem}
+.list h3{margin:0 0 4px;font-size:1.1rem;color:var(--muted)}
+.list ul{margin:0;padding-left:1.2em}
+.list li.got{color:var(--good);text-decoration:line-through}
+.shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.item{font-size:2.6rem;min-height:76px;border-radius:14px;border:2px solid var(--line);background:var(--tile);cursor:pointer;display:grid;place-items:center}
+.item.good{background:var(--good-bg);border-color:var(--good)}
+.item.bad{background:var(--bad-bg);border-color:var(--bad);animation:shake .3s}
+.basket{font-size:1.6rem;text-align:center;min-height:2.2em}
+.say{min-height:1.6em;text-align:center;color:var(--muted)}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{font:600 1.1rem var(--display);min-height:50px;padding:8px 22px;border-radius:14px;border:0;background:var(--sun);color:#2a2233;cursor:pointer}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.end{text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
+.stars{font-size:2.4rem;letter-spacing:.12em}
+footer{text-align:center;color:var(--muted);font-size:.9rem}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="home" href="/">← All lessons</a>
+  <div class="brand"><span><b>Morah Leah</b> · Vocabulary Game</span><span>Grade 7 · 15 words</span></div>
+  <h1>Food <span>Words</span></h1>
+  <div class="tabs">
+    <button class="tab" data-m="0">1 · Look</button>
+    <button class="tab" data-m="1">2 · Hebrew</button>
+    <button class="tab" data-m="2">3 · Sentences</button>
+    <button class="tab" data-m="3">4 · Shopping</button>
+  </div>
+  <section class="card" id="stage" aria-live="polite"></section>
+  <footer>Morah Leah</footer>
+</div>
+
+<script>
+// The 15 words from the board: word, picture, Hebrew, sentence with ___.
+const W=[
+ {w:"bread",p:"🍞",he:"לחם",s:"I eat ___ with butter for breakfast."},
+ {w:"candy",p:"🍬",he:"ממתקים",s:"Kids love ___, but it is bad for your teeth."},
+ {w:"cheese",p:"🧀",he:"גבינה",s:"A pizza has a lot of ___ on top."},
+ {w:"chicken",p:"🍗",he:"עוף",s:"On Friday, Mom makes ___ with rice."},
+ {w:"cookies",p:"🍪",he:"עוגיות",s:"Grandma bakes chocolate ___."},
+ {w:"cucumbers",p:"🥒",he:"מלפפונים",s:"Long green ___ are good in a salad."},
+ {w:"eggs",p:"🥚",he:"ביצים",s:"Hens give us ___."},
+ {w:"fruit",p:"🍎",he:"פירות",s:"Apples, bananas and grapes are ___."},
+ {w:"juice",p:"🧃",he:"מיץ",s:"I drink orange ___ every morning."},
+ {w:"meat",p:"🥩",he:"בשר",s:"A vegetarian does not eat ___."},
+ {w:"milk",p:"🥛",he:"חלב",s:"Cows give us white ___."},
+ {w:"rice",p:"🍚",he:"אורז",s:"Sushi is made with fish and ___."},
+ {w:"soup",p:"🍲",he:"מרק",s:"When it is cold, I eat hot ___."},
+ {w:"tomatoes",p:"🍅",he:"עגבניות",s:"Red ___ are good in a salad, too."},
+ {w:"vegetables",p:"🥦",he:"ירקות",s:"Carrots, cucumbers and tomatoes are ___."}
+];
+const $=s=>document.querySelector(s), stage=$("#stage");
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pickOthers=(w,n)=>shuf(W.filter(x=>x!==w)).slice(0,n);
+const stars=(n,m)=>n/m>=.9?"⭐⭐⭐":n/m>=.6?"⭐⭐":"⭐";
+function say(t){try{if(!("speechSynthesis" in window))return;const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+let mode=0;
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>start(+b.dataset.m));
+function start(m){mode=m;document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-current",+b.dataset.m===m));[look,hebrew,sentences,shop][m]()}
+function finish(first,total,msg){
+  stage.innerHTML=`<div class="end"><div class="stars">${stars(first,total)}</div><h2 style="margin:0">${msg}</h2>
+   <p style="margin:0">First try: ${first} of ${total}</p>
+   <div class="row"><button class="btn" id="again">Play again</button>${mode<3?`<button class="btn ghost" id="next">Next game →</button>`:""}</div></div>`;
+  $("#again").onclick=()=>start(mode); if(mode<3)$("#next").onclick=()=>start(mode+1);
+}
+// Shared quiz: one question at a time, three or four answer buttons.
+function quiz(items,render){
+  let i=0,first=0;
+  const go=()=>{
+    if(i>=items.length)return finish(first,items.length,"Great job!");
+    const q=render(items[i]);let tried=false;
+    stage.innerHTML=`<div class="progress"><i style="width:${i/items.length*100}%"></i></div>${q.html}
+      <div class="opts">${q.opts.map(o=>`<button class="opt ${q.cls||""}" data-k="${o.k}">${o.t}</button>`).join("")}</div>
+      <div class="say" id="say"></div>`;
+    if(q.speak)say(q.speak);
+    stage.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+      if(b.dataset.k===q.ans){if(!tried)first++;b.classList.add("good");stage.querySelectorAll(".opt").forEach(x=>x.disabled=true);
+        q.done&&q.done();say(q.after);setTimeout(()=>{i++;go()},1500)}
+      else{tried=true;b.classList.add("bad");b.disabled=true}
+    });
+  };go();
+}
+// 1. Picture → English word
+function look(){quiz(shuf(W),w=>({
+  html:`<p class="hint">What is it? Tap the word.</p><div class="big" aria-hidden="true">${w.p}</div>`,
+  opts:shuf([w,...pickOthers(w,3)]).map(x=>({k:x.w,t:x.w})),ans:w.w,after:w.w,
+  done:()=>{$("#say").innerHTML=`${w.w} = <bdi class="he" lang="he">${w.he}</bdi>`}}))}
+// 2. Hebrew word → English word (with picture after the answer)
+function hebrew(){quiz(shuf(W),w=>({
+  html:`<p class="hint">How do you say it in English?</p><div class="now"><bdi class="he" lang="he" style="font-size:2.4rem">${w.he}</bdi></div>`,
+  opts:shuf([w,...pickOthers(w,3)]).map(x=>({k:x.w,t:x.w})),ans:w.w,after:w.w,
+  done:()=>{$("#say").innerHTML=`<span style="font-size:2.2rem">${w.p}</span> ${w.w}`}}))}
+// 3. Sentences: fill in the blank
+function sentences(){quiz(shuf(W),w=>{const [a,b]=w.s.split("___");return{
+  html:`<p class="hint">Read the sentence. Tap the missing word.</p><div class="now">${a}<span class="blank" id="bl">?</span>${b}</div>`,
+  opts:shuf([w,...pickOthers(w,2)]).map(x=>({k:x.w,t:`${x.p} ${x.w}`})),ans:w.w,after:w.s.replace("___",w.w),
+  done:()=>{const bl=$("#bl");bl.textContent=w.w;bl.className="fill"}}})}
+// 4. Shopping: read the list, put the right things in the basket
+const LISTS=[["milk","eggs","bread"],["tomatoes","cucumbers","cheese"],["rice","chicken","juice"],["soup","meat","fruit"],["cookies","candy","vegetables","milk"]];
+function shop(){
+  let r=0,first=0,total=0;const order=shuf(LISTS);
+  const round=()=>{
+    if(r>=order.length)return finish(first,total,"Your shopping is done!");
+    const need=order[r],got=new Set();
+    const shelf=shuf([...need.map(n=>W.find(x=>x.w===n)),...shuf(W.filter(x=>!need.includes(x.w))).slice(0,8-need.length)]);
+    const draw=()=>{
+      stage.innerHTML=`<div class="progress"><i style="width:${r/order.length*100}%"></i></div>
+       <p class="hint">Mom wrote a shopping list. Read it and tap the things on the shelf.</p>
+       <div class="list"><h3>🛒 Shopping list</h3><ul>${need.map(n=>`<li class="${got.has(n)?"got":""}">${n}</li>`).join("")}</ul></div>
+       <div class="shelf">${shelf.map(x=>`<button class="item ${got.has(x.w)?"good":""}" data-w="${x.w}" aria-label="${x.w}" ${got.has(x.w)?"disabled":""}>${x.p}</button>`).join("")}</div>
+       <div class="basket">🧺 ${[...got].map(g=>W.find(x=>x.w===g).p).join(" ")}</div><div class="say" id="say"></div>`;
+      stage.querySelectorAll(".item").forEach(b=>b.onclick=()=>{
+        const w=b.dataset.w;
+        if(need.includes(w)){got.add(w);say(w);
+          if(got.size===need.length){if(!mistakes)first++;draw();$("#say").textContent="Good! You have everything!";say("Good! You have everything!");setTimeout(()=>{r++;round()},1600)}else draw()}
+        else{b.classList.add("bad");$("#say").textContent=`That is ${w}. It is not on the list.`;say(`That is ${w}. It is not on the list.`);mistakes++}
+      });
+    };
+    let mistakes=0;total++; // a list counts as "first try" when there were no wrong taps
+    draw();
+  };round();
+}
+start(0);
+</script>
+</body>
+</html>
