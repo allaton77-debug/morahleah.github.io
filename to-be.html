@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TO BE Lie Detector · English with Morah Leah</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@500;700&display=swap">
+<style>
+/* VOICE: a playful detective lab for 11–12 year olds; short sentences, instant feedback.
+   IDEA: a lie-detector machine — Robo says things, kids decide true or false and fix the lies.
+   PICTURE: Robo the robot with a detector light that turns green (true) or red (lie).
+   COLOUR and TYPE: lab mint, teal for "is/are", tomato for "isn't/aren't"; Fredoka + Rubik.
+   LAYOUT: header, tabs, one card per question; rules table first. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#e6f6f1,#121c22);--card:light-dark(#ffffff,#1c2a31);--ink:light-dark(#1c2238,#eef5f4);--muted:light-dark(#5b6478,#a9b8bd);
+  --line:light-dark(#c9e7de,#2d4048);--tile:light-dark(#f3fbf8,#22333b);--pos:#0f9d8a;--neg:#ef4b3f;--okbg:light-dark(#d9f5ec,#163b33);--nobg:light-dark(#fde3e1,#47252a);--gold:#f5b400;
+  --display:"Fredoka",system-ui,sans-serif;--heb:"Rubik","Arial Hebrew",Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 var(--display);padding:18px max(16px,4vw) 36px}
+.wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.home{font-weight:600;color:var(--pos);text-decoration:none;padding:6px 0;align-self:flex-start}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.brand b{color:var(--neg)}
+h1{font-size:clamp(30px,6vw,42px);line-height:1.05;margin:0;text-wrap:balance}h1 .p{color:var(--pos)}h1 .n{color:var(--neg)}
+.heb{font-family:var(--heb);direction:rtl;unicode-bidi:isolate;color:var(--muted);font-weight:500}
+.score{display:flex;align-items:center;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:700;font-size:20px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.tab{font:600 .9rem var(--display);padding:8px 4px;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--tile);color:var(--muted);cursor:pointer;line-height:1.15}
+.tab[aria-current=true]{border-color:var(--pos);color:var(--pos);background:var(--card)}
+.card{background:var(--card);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 3px 0 var(--line)}
+.instr{font-weight:600;font-size:1.15rem;margin:0}.instr small{display:block;font-family:var(--heb);direction:rtl;text-align:right;font-size:.9rem;color:var(--muted);font-weight:500}
+.bar{height:10px;border-radius:99px;background:var(--tile);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--pos);border-radius:99px;transition:width .3s}
+table{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:1.05rem}
+th{font-size:.85rem;color:var(--muted);text-align:left;font-weight:600;padding:0 8px}
+td{background:var(--tile);padding:10px 8px;vertical-align:top}td:first-child{border-radius:12px 0 0 12px}td:last-child{border-radius:0 12px 12px 0}
+td b.p{color:var(--pos)}td b.n{color:var(--neg)}td small{display:block;color:var(--muted);font-size:.85rem}
+.tip{background:var(--tile);border-left:5px solid var(--gold);border-radius:0 12px 12px 0;padding:10px 12px;margin:0}
+.pic{display:flex;justify-content:center;border-radius:16px;overflow:hidden;background:#fff8e8}
+.pic svg{width:100%;max-width:420px;height:auto;display:block}
+.sent{font-size:clamp(22px,5vw,30px);font-weight:700;text-align:center;margin:0;line-height:1.3}
+.gap{display:inline-block;min-width:3.2em;border-bottom:4px dashed var(--muted);color:var(--muted);text-align:center}
+.gap.p{color:var(--pos);border-color:var(--pos)}.gap.n{color:var(--neg);border-color:var(--neg)}
+.subj{color:#5b5bd6}
+.opts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.o{font:700 1.4rem var(--display);min-width:96px;min-height:56px;padding:8px 18px;border-radius:16px;border:3px solid var(--line);background:var(--tile);color:var(--ink);cursor:pointer}
+.o.ok{border-color:var(--pos);background:var(--okbg);color:var(--pos)}.o.no{border-color:var(--neg);background:var(--nobg);color:var(--neg);animation:shake .35s}
+.o.true{border-color:var(--pos);color:var(--pos)}.o.false{border-color:var(--neg);color:var(--neg)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.fb{min-height:1.4em;font-weight:600;color:var(--pos);margin:0;text-align:center;font-size:1.1rem}.fb.bad{color:var(--neg)}
+.extra{text-align:center;color:var(--muted);margin:0;font-size:1.05rem}
+.row{display:flex;justify-content:flex-end;gap:10px}
+.btn{font:600 1.05rem var(--display);padding:10px 20px;min-height:46px;border-radius:14px;border:0;background:var(--pos);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--pos);border:2px solid var(--pos)}
+.bubble{position:relative;background:var(--tile);border:3px solid var(--ink);border-radius:20px;padding:14px 16px;font-size:clamp(20px,4.6vw,26px);font-weight:700;text-align:center}
+.lab{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center}
+.lab svg{width:120px;height:auto}
+.lamp{transition:fill .3s}
+.end{text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}.stars{font-size:2.2rem}
+footer{text-align:center;color:var(--muted);font-size:.9rem}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:480px){.tab{font-size:.78rem}.lab{grid-template-columns:84px minmax(0,1fr)}.lab svg{width:84px}td{padding:8px 6px;font-size:.95rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head><body>
+<div class="wrap">
+  <a class="home" href="/">← All lessons</a>
+  <div class="top">
+    <div><div class="brand"><b>Morah Leah</b> · Grammar</div><h1><span class="p">TO BE</span> Lie <span class="n">Detector</span></h1><div class="heb">הפועל <bdi>to be</bdi> — חיוב ושלילה</div></div>
+    <div class="score" aria-live="polite">⭐ <span id="score">0</span></div>
+  </div>
+  <div class="tabs">
+    <button class="tab" id="t0" aria-current="true">Rules</button>
+    <button class="tab" id="t1" aria-current="false">1 · am, is, are</button>
+    <button class="tab" id="t2" aria-current="false">2 · Look: yes or no?</button>
+    <button class="tab" id="t3" aria-current="false">3 · Catch the lie!</button>
+  </div>
+  <section class="card" id="stage"></section>
+  <footer>Morah Leah</footer>
+</div>
+
+<script>
+{
+const O="#1c2238";
+const $=s=>document.querySelector(s),stage=$("#stage");
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let voice=null;
+const pickV=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>/en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}};
+try{pickV();speechSynthesis.onvoiceschanged=pickV}catch(e){}
+function say(t,p){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.85;u.pitch=p||1.05;if(voice)u.voice=voice;speechSynthesis.speak(u)}catch(e){}}
+let stars=0;const star=()=>{stars++;$("#score").textContent=stars};
+function setTab(n){[0,1,2,3].forEach(i=>$("#t"+i).setAttribute("aria-current",i===n))}
+function head(t,h,done,total){stage.innerHTML="";const p=el("p","instr",t);p.appendChild(el("small",null,h));stage.appendChild(p);
+  if(total){const b=el("div","bar"),i=el("i");i.style.width=(100*done/total)+"%";b.appendChild(i);stage.appendChild(b)}}
+function next(label,fn){const r=el("div","row"),b=el("button","btn",label);b.onclick=fn;r.appendChild(b);stage.appendChild(r);b.focus()}
+/* sentence with a gap: parts [before, after], subject highlighted */
+function sentEl(subj,after,gapTxt,cls){const p=el("p","sent");p.appendChild(el("span","subj",subj));p.append(" ");const g=el("span","gap"+(cls?" "+cls:""),gapTxt||"?");p.append(g," "+after);return [p,g]}
+
+/* ---------- drawings ---------- */
+const R=(x,y,w,h,f,rx=6)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" stroke="${O}" stroke-width="3"/>`;
+const C=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${O}" stroke-width="3"/>`;
+const P=(d,f)=>`<path d="${d}" fill="${f}" stroke="${O}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+const svg=(inner,bg="#fff8e8")=>`<svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="${bg}"/>${inner}</svg>`;
+const cat=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${P("M-26 10 Q-30 -18 0 -18 Q30 -18 26 10 Z","#f39a3d")}${P("M-18 -14 L-14 -32 L-4 -18 Z M18 -14 L14 -32 L4 -18 Z","#f39a3d")}<circle cx="-8" cy="-6" r="3" fill="${O}"/><circle cx="8" cy="-6" r="3" fill="${O}"/>${P("M-4 2 Q0 6 4 2","none")}${P("M24 6 Q44 0 38 -16","none")}</g>`;
+const dog=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${R(-28,-6,56,26,"#c8925a",13)}${C(24,-14,15,"#c8925a")}${P("M14 -26 Q8 -4 14 -10","#8a5a2b")}<circle cx="28" cy="-17" r="2.6" fill="${O}"/><circle cx="38" cy="-12" r="3" fill="${O}"/>${R(-22,16,8,14,"#c8925a",3)}${R(14,16,8,14,"#c8925a",3)}${P("M-28 0 Q-42 -10 -38 -20","none")}</g>`;
+const kid=(x,y,shirt,happy)=>`<g transform="translate(${x} ${y})">${R(-16,0,32,44,shirt,12)}${C(0,-16,18,"#ffd6b3")}${P("M-18 -20 Q0 -44 18 -20","#5a2f17")}<circle cx="-6" cy="-17" r="2.5" fill="${O}"/><circle cx="6" cy="-17" r="2.5" fill="${O}"/>${happy?P("M-7 -8 Q0 -1 7 -8","none"):P("M-7 -4 Q0 -10 7 -4","none")}${R(-12,44,9,18,"#3a3a44",3)}${R(3,44,9,18,"#3a3a44",3)}</g>`;
+const robo=(x,y,s=1,lamp="#c9d3e0")=>`<g transform="translate(${x} ${y}) scale(${s})"><line x1="0" y1="-64" x2="0" y2="-50" stroke="${O}" stroke-width="3"/><circle class="lamp" cx="0" cy="-68" r="7" fill="${lamp}" stroke="${O}" stroke-width="3"/>${R(-34,-50,68,50,"#9fd0ff",14)}${R(-24,-38,48,22,"#1c2238",10)}<circle cx="-11" cy="-27" r="5" fill="#5ff0ff"/><circle cx="11" cy="-27" r="5" fill="#5ff0ff"/>${P("M-10 -8 h20","none")}${R(-28,4,56,46,"#c9d3e0",10)}${C(0,27,9,"#ffd23f")}${R(-46,8,14,32,"#9fd0ff",7)}${R(32,8,14,32,"#9fd0ff",7)}${R(-22,50,14,16,"#9fd0ff",4)}${R(8,50,14,16,"#9fd0ff",4)}</g>`;
+const bed=(x,y)=>`<g transform="translate(${x} ${y})">${R(0,30,170,30,"#7b52d6",8)}${R(0,0,18,80,"#8a5a2b",4)}${R(152,20,18,60,"#8a5a2b",4)}${R(22,16,46,20,"#fff",10)}</g>`;
+const sun=(x,y)=>`<g transform="translate(${x} ${y})">${[0,45,90,135,180,225,270,315].map(a=>`<line x1="0" y1="0" x2="${Math.cos(a*Math.PI/180)*52}" y2="${Math.sin(a*Math.PI/180)*52}" stroke="#f5b400" stroke-width="6" stroke-linecap="round"/>`).join("")}${C(0,0,30,"#ffd23f")}<circle cx="-9" cy="-4" r="3" fill="${O}"/><circle cx="9" cy="-4" r="3" fill="${O}"/>${P("M-9 8 Q0 15 9 8","none")}</g>`;
+const PICS={
+ catbed:()=>svg(bed(70,80)+cat(140,94,1.1)),
+ sun:()=>svg(sun(160,80)+`<rect y="150" width="320" height="30" fill="#f3d9a8"/>`,"#bfe6ff"),
+ rain:()=>svg(`<g fill="#eef2f7" stroke="${O}" stroke-width="3"><ellipse cx="130" cy="50" rx="55" ry="28"/><ellipse cx="190" cy="46" rx="50" ry="32"/></g>`+[100,130,160,190,220,115,175,205].map((x,i)=>`<path d="M${x} ${90+(i%2)*16} l-6 16" stroke="#2f7fd0" stroke-width="5" stroke-linecap="round"/>`).join(""),"#9fb3c8"),
+ happy:()=>svg(kid(90,72,"#e8453c",1)+kid(160,72,"#2f7fd0",1)+kid(230,72,"#1f9a5a",1)),
+ apple:()=>svg(P("M160 46 Q120 30 108 70 Q100 120 140 150 Q160 160 180 150 Q220 120 212 70 Q200 30 160 46 Z","#e8453c")+P("M160 46 Q158 26 168 16","none")+P("M164 30 Q186 14 196 30 Q178 40 164 30 Z","#2e9a5a")),
+ robot:()=>svg(robo(160,108,1.05)+`<g transform="translate(222 28)">${R(0,0,86,34,"#fff",14)}<text x="43" y="23" font-size="16" font-weight="700" text-anchor="middle" font-family="Fredoka,sans-serif" fill="${O}">Beep!</text></g>`),
+ fish:()=>svg([[90,80],[170,110],[240,70]].map(([x,y])=>`<g transform="translate(${x} ${y})">${P("M-30 0 Q0 -24 26 0 Q0 24 -30 0 Z","#2f7fd0")}${P("M26 0 L44 -16 L44 16 Z","#2f7fd0")}<circle cx="-14" cy="-4" r="3.5" fill="#fff"/><circle cx="-14" cy="-4" r="1.6" fill="${O}"/></g>`).join("")+[60,130,200,270].map(x=>`<circle cx="${x}" cy="${160-x%40}" r="5" fill="none" stroke="#fff" stroke-width="2"/>`).join(""),"#7fd3ee"),
+ dogbox:()=>svg(P("M100 90 L220 90 L220 160 L100 160 Z","#d9a06a")+P("M100 90 L80 70 M220 90 L240 70","none")+dog(160,76,1)),
+};
+/* ---------- 0 · Rules ---------- */
+function showRules(){
+  head("How does TO BE work?","איך עובד הפועל \u2066to be\u2069?");
+  const t=el("table");t.innerHTML=`<thead><tr><th>Who?</th><th>Yes ✓</th><th>No ✗</th></tr></thead><tbody>
+  <tr><td>I<small class="heb">אני</small></td><td><b class="p">am</b><small>I'm happy.</small></td><td><b class="n">am not</b><small>I'm not sad.</small></td></tr>
+  <tr><td>he · she · it<small class="heb">הוא · היא · זה</small></td><td><b class="p">is</b><small>She's 12.</small></td><td><b class="n">is not = isn't</b><small>It isn't cold.</small></td></tr>
+  <tr><td>we · you · they<small class="heb">אנחנו · אתם · הם</small></td><td><b class="p">are</b><small>We're friends.</small></td><td><b class="n">are not = aren't</b><small>They aren't here.</small></td></tr></tbody>`;
+  stage.appendChild(t);
+  stage.appendChild(el("p","tip","Tip: to say NO, add not after am / is / are."));
+  const r=el("div","row");const l=el("button","btn ghost","🔊 Listen");l.onclick=()=>say("I am happy. I am not sad. She is twelve. It isn't cold. We are friends. They aren't here.");r.appendChild(l);
+  const b=el("button","btn","Start →");b.onclick=()=>{setTab(1);startA()};r.appendChild(b);stage.appendChild(r);
+}
+/* ---------- 1 · am, is, are ---------- */
+const A=[["I","12 years old.","am","I'm 12 years old."],["She","my sister.","is","She's my sister."],["They","at school.","are","They're at school."],
+ ["You","my best friend.","are","You're my best friend."],["It","a big dog.","is","It's a big dog."],["We","in the park.","are","We're in the park."],
+ ["He","funny.","is","He's funny."],["My cats","black.","are","My cats are black."],["Noa","happy today.","is","Noa is happy today."],["Dan and I","friends.","are","Dan and I are friends."]];
+let SA;
+function startA(){SA={q:shuf(A),i:0};roundA()}
+function roundA(){
+  if(SA.i>=SA.q.length) return between(2,"Great! Now look at the pictures.");
+  const [s,a,ans,full]=SA.q[SA.i];
+  head("Choose am, is or are.","בחרו am, is או are",SA.i,SA.q.length);
+  const [p,g]=sentEl(s,a);stage.appendChild(p);
+  const o=el("div","opts");stage.appendChild(o);const fb=el("p","fb");stage.appendChild(fb);
+  let first=true;
+  ["am","is","are"].forEach(x=>{const b=el("button","o",x);b.onclick=()=>{
+    if(x===ans){b.classList.add("ok");o.querySelectorAll("button").forEach(z=>z.disabled=true);g.textContent=ans;g.className="gap p";if(first)star();
+      fb.className="fb";fb.textContent="Yes! "+full;say(full);SA.i++;next(SA.i>=SA.q.length?"Next part →":"Next",roundA)}
+    else{first=false;b.classList.add("no");setTimeout(()=>b.classList.remove("no"),400);fb.className="fb bad";fb.textContent=`Who is it? “${s}” → not “${x}”.`}};o.appendChild(b)});
+}
+/* ---------- 2 · Look: yes or no? ---------- */
+const B=[
+ {pic:"catbed",s:"The cat",a:"on the bed.",o:["is","isn't"],ans:"is",x:"Yes, the cat is on the bed."},
+ {pic:"catbed",s:"The cat",a:"under the bed.",o:["is","isn't"],ans:"isn't",x:"The cat isn't under the bed. It's on the bed."},
+ {pic:"sun",s:"It",a:"cold today.",o:["is","isn't"],ans:"isn't",x:"It isn't cold. It's hot!"},
+ {pic:"rain",s:"It",a:"rainy.",o:["is","isn't"],ans:"is",x:"Yes, it's rainy."},
+ {pic:"happy",s:"The children",a:"happy.",o:["are","aren't"],ans:"are",x:"Yes, they're happy."},
+ {pic:"happy",s:"They",a:"sad.",o:["are","aren't"],ans:"aren't",x:"They aren't sad. They're happy."},
+ {pic:"apple",s:"The apple",a:"green.",o:["is","isn't"],ans:"isn't",x:"The apple isn't green. It's red."},
+ {pic:"robot",s:"I",a:"a robot. Beep!",o:["am","am not"],ans:"am",x:"Yes! “I'm a robot.”"},
+ {pic:"fish",s:"The fish",a:"orange.",o:["are","aren't"],ans:"aren't",x:"The fish aren't orange. They're blue."},
+ {pic:"dogbox",s:"The dog",a:"in the box.",o:["is","isn't"],ans:"is",x:"Yes, the dog is in the box."}];
+let SB;
+function startB(){SB={q:shuf(B),i:0};roundB()}
+function roundB(){
+  if(SB.i>=SB.q.length) return between(3,"Super! Now catch Robo's lies!");
+  const q=SB.q[SB.i];
+  head("Look at the picture. Yes or no?","הסתכלו בתמונה. כן או לא?",SB.i,SB.q.length);
+  const pc=el("div","pic");pc.innerHTML=PICS[q.pic]();stage.appendChild(pc);
+  const [p,g]=sentEl(q.s,q.a);stage.appendChild(p);
+  const o=el("div","opts");stage.appendChild(o);const fb=el("p","fb");stage.appendChild(fb);
+  let first=true;
+  q.o.forEach(x=>{const b=el("button","o "+(x.includes("n")&&x!=="am"?"false":"true"),x);b.onclick=()=>{
+    if(x===q.ans){b.classList.add("ok");o.querySelectorAll("button").forEach(z=>z.disabled=true);const neg=x!==q.o[0];g.textContent=x;g.className="gap "+(neg?"n":"p");if(first)star();
+      fb.className="fb";fb.textContent=q.x;say(q.x);SB.i++;next(SB.i>=SB.q.length?"Next part →":"Next",roundB)}
+    else{first=false;b.classList.add("no");setTimeout(()=>b.classList.remove("no"),400);fb.className="fb bad";fb.textContent="Look at the picture again!"}};o.appendChild(b)});
+}
+/* ---------- 3 · Catch the lie ---------- */
+const L=[
+ {t:"The sun is hot.",ok:true},{t:"Snow is white.",ok:true},{t:"Fish are in the sea.",ok:true},{t:"Lemons are yellow.",ok:true},
+ {t:"Bananas are blue.",s:"Bananas",v:"aren't",r:"blue."},{t:"An elephant is small.",s:"An elephant",v:"isn't",r:"small."},
+ {t:"The sea is pink.",s:"The sea",v:"isn't",r:"pink."},{t:"Cats are birds.",s:"Cats",v:"aren't",r:"birds."},
+ {t:"Jerusalem is in America.",s:"Jerusalem",v:"isn't",r:"in America."},{t:"Ice cream is hot.",s:"Ice cream",v:"isn't",r:"hot."}];
+let SC;
+function startC(){SC={q:shuf(L),i:0};roundC()}
+function lab(text,lamp){const d=el("div","lab");d.innerHTML=`<svg viewBox="-50 -80 100 150" aria-hidden="true">${robo(0,0,1,lamp)}</svg>`;const b=el("div","bubble",text);d.appendChild(b);return d}
+function roundC(){
+  if(SC.i>=SC.q.length) return finish();
+  const q=SC.q[SC.i];
+  head("Robo says… True or a lie?","רובו אומר… אמת או שקר?",SC.i,SC.q.length);
+  const lb=lab(q.t,"#c9d3e0");stage.appendChild(lb);const lamp=lb.querySelector(".lamp");
+  const o=el("div","opts");stage.appendChild(o);const fb=el("p","fb");stage.appendChild(fb);
+  let first=true;
+  [["TRUE ✓",true],["LIE ✗",false]].forEach(([lbl,v])=>{const b=el("button","o "+(v?"true":"false"),lbl);b.onclick=()=>{
+    if(v===!!q.ok){o.querySelectorAll("button").forEach(z=>z.disabled=true);b.classList.add("ok");
+      if(q.ok){lamp.setAttribute("fill","#21c76b");if(first)star();fb.className="fb";fb.textContent="True! Robo is right.";say(q.t);SC.i++;next(SC.i>=SC.q.length?"Finish":"Next",roundC)}
+      else{lamp.setAttribute("fill","#ef4b3f");fb.className="fb bad";fb.textContent="A lie! 🚨 Fix it:";say("That's a lie! Fix it!");fixC(q,first)}}
+    else{first=false;b.classList.add("no");setTimeout(()=>b.classList.remove("no"),400);fb.className="fb bad";fb.textContent="Think again!"}};o.appendChild(b)});
+  say(q.t,.8);
+}
+function fixC(q,first0){
+  let first=first0;
+  const [p,g]=sentEl(q.s,q.r);stage.appendChild(p);
+  const o=el("div","opts");stage.appendChild(o);const fb=el("p","fb");stage.appendChild(fb);
+  shuf(["isn't","aren't","am not"]).forEach(x=>{const b=el("button","o false",x);b.onclick=()=>{
+    if(x===q.v){b.classList.add("ok");o.querySelectorAll("button").forEach(z=>z.disabled=true);g.textContent=x;g.className="gap n";if(first)star();
+      const s=`${q.s} ${q.v} ${q.r}`;fb.className="fb";fb.textContent="Lie fixed! "+s;say(s);SC.i++;next(SC.i>=SC.q.length?"Finish":"Next",roundC)}
+    else{first=false;b.classList.add("no");setTimeout(()=>b.classList.remove("no"),400);fb.className="fb bad";fb.textContent=`“${q.s}” — one or many?`}};o.appendChild(b)});
+}
+function between(n,msg){head(msg,n===2?"עכשיו הסתכלו בתמונות":"עכשיו תפסו את השקרים של רובו",1,1);
+  stage.appendChild(el("p","extra",`Stars so far: ${stars}`));next(n===2?"Go to part 2 →":"Go to part 3 →",()=>{setTab(n);n===2?startB():startC()})}
+function finish(){
+  stage.innerHTML="";const e=el("div","end");const k=stars>=27?3:stars>=20?2:1;
+  const r=el("div","lab");r.style.gridTemplateColumns="1fr";r.innerHTML=`<svg viewBox="-50 -80 100 150" style="width:110px;margin:auto" aria-hidden="true">${robo(0,0,1,"#21c76b")}</svg>`;
+  e.append(el("div","stars","⭐".repeat(k)+"☆".repeat(3-k)),r,el("p","instr","Robo says: “You are a TO BE detective!”"),el("p","heb","כל הכבוד! אתם בלשים של \u2066to be\u2069!"),el("p",null,`Stars: ${stars} of 30`));
+  const b=el("button","btn","Play again");b.onclick=()=>{stars=0;$("#score").textContent=0;setTab(1);startA()};e.appendChild(b);stage.appendChild(e);say("You are a to be detective!");
+}
+$("#t0").onclick=()=>{setTab(0);showRules()};
+$("#t1").onclick=()=>{setTab(1);startA()};
+$("#t2").onclick=()=>{setTab(2);startB()};
+$("#t3").onclick=()=>{setTab(3);startC()};
+showRules();
+}
+</script>
+</body></html>
