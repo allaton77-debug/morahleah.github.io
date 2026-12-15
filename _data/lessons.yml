@@ -4,14 +4,16 @@
 # group: which section the game is in (see groups.yml). No group line = "More games".
 
 - title: TO BE Lie Detector
+  group: grade6
   url: /to-be
-  text: "Grade 6 · TO BE: am, is, are — yes and no. Catch Robo's lies!"
+  text: "TO BE: am, is, are — yes and no. Catch Robo's lies!"
   color: "#0f9d8a"
   icon: robot
 
 - title: Pack the Closet
+  group: grade6
   url: /closet
-  text: "Grade 6 · Clothes: put the clothes in the closet and choose what to wear."
+  text: "Clothes: put the clothes in the closet and choose what to wear."
   color: "#d6336c"
   icon: closet
 
