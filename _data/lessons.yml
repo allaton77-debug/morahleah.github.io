@@ -3,6 +3,12 @@
 # icon can be: hanukkah, bag, house, letters, book, star
 # group: which section the game is in (see groups.yml). No group line = "More games".
 
+- title: TO BE Lie Detector
+  url: /to-be
+  text: "Grade 6 · TO BE: am, is, are — yes and no. Catch Robo's lies!"
+  color: "#0f9d8a"
+  icon: robot
+
 - title: Pack the Closet
   url: /closet
   text: "Grade 6 · Clothes: put the clothes in the closet and choose what to wear."
