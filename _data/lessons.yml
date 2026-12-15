@@ -3,6 +3,12 @@
 # icon can be: hanukkah, bag, house, letters, book, star
 # group: which section the game is in (see groups.yml). No group line = "More games".
 
+- title: Pack the Closet
+  url: /closet
+  text: "Grade 6 · Clothes: put the clothes in the closet and choose what to wear."
+  color: "#d6336c"
+  icon: closet
+
 - title: Momo the Hungry Monster
   group: grade7
   url: /hungry-monster
