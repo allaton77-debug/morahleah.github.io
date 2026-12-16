@@ -3,6 +3,13 @@
 # icon can be: hanukkah, bag, house, letters, book, star
 # group: which section the game is in (see groups.yml). No group line = "More games".
 
+- title: "Mission: Earth"
+  group: grade8
+  url: /mission-earth
+  text: "12 words: be wrong, Earth, false, forward, hearing, improve, main, rarely, sight, surprised, the same, touch."
+  color: "#2b1b5a"
+  icon: rocket
+
 - title: TO BE Lie Detector
   group: grade6
   url: /to-be
