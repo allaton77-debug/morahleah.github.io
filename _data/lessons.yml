@@ -3,6 +3,13 @@
 # icon can be: hanukkah, bag, house, letters, book, star
 # group: which section the game is in (see groups.yml). No group line = "More games".
 
+- title: Zoo Cam LIVE
+  group: grade8
+  url: /zoo-cam
+  text: "Present Progressive: what are the animals doing now? Yes and no."
+  color: "#2e8b3e"
+  icon: camera
+
 - title: "Mission: Earth"
   group: grade8
   url: /mission-earth
