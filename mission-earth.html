@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mission: Earth Words · English with Morah Leah</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@500;700&display=swap">
+<style>
+/* VOICE: a space mission for 13–14 year olds; quick, confident, a little competitive.
+   IDEA: a rocket flying home to Earth — every right answer moves it closer.
+   PICTURE: the flight path with the rocket and Earth at the end, on every screen.
+   COLOUR and TYPE: deep space violet, Earth blue-green, coral for mistakes; Fredoka + Rubik.
+   LAYOUT: header, flight path, tabs, one task card. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#efeafc,#140f26);--card:light-dark(#ffffff,#1f1838);--ink:light-dark(#1d1638,#f1eefb);--muted:light-dark(#5e5680,#b2a9d4);
+  --line:light-dark(#dcd2f5,#3a2f63);--tile:light-dark(#f7f4ff,#271f45);--sky:#2b1b5a;--earth:#1fa58a;--coral:#ef5b4b;--okbg:light-dark(#d9f5ec,#163b33);--nobg:light-dark(#fde3e1,#47252a);--gold:#f5b400;
+  --display:"Fredoka",system-ui,sans-serif;--heb:"Rubik","Arial Hebrew",Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 var(--display);padding:18px max(16px,4vw) 36px}
+.wrap{max-width:660px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.home{font-weight:600;color:#6b4fd8;text-decoration:none;padding:6px 0;align-self:flex-start}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.brand b{color:var(--coral)}
+h1{font-size:clamp(30px,6vw,42px);line-height:1.05;margin:0}h1 span{color:var(--earth)}
+.heb{font-family:var(--heb);direction:rtl;unicode-bidi:isolate;color:var(--muted);font-weight:500}
+.score{display:flex;align-items:center;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:700;font-size:20px}
+.space{background:radial-gradient(circle at 20% 30%,#4a2f9a 0,#2b1b5a 45%,#170e36 100%);border-radius:20px;padding:10px 14px;position:relative;overflow:hidden}
+.space svg{display:block;width:100%;height:70px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.tab{font:600 .9rem var(--display);padding:8px 4px;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--tile);color:var(--muted);cursor:pointer;line-height:1.15}
+.tab[aria-current=true]{border-color:#6b4fd8;color:#6b4fd8;background:var(--card)}
+.card{background:var(--card);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 3px 0 var(--line)}
+.instr{font-weight:600;font-size:1.15rem;margin:0}.instr small{display:block;font-family:var(--heb);direction:rtl;text-align:right;font-size:.9rem;color:var(--muted);font-weight:500}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.col{display:flex;flex-direction:column;gap:8px}
+.t{font:600 1.1rem var(--display);min-height:54px;padding:8px 10px;border-radius:14px;border:2px solid var(--line);background:var(--tile);color:var(--ink);cursor:pointer;overflow-wrap:anywhere}
+.t.he{font-family:var(--heb);font-weight:500;direction:rtl}
+.t.sel{border-color:#6b4fd8;background:var(--card)}.t.ok{border-color:var(--earth);background:var(--okbg);color:var(--earth)}
+.t.no{border-color:var(--coral);background:var(--nobg);animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.sent{font-size:clamp(20px,4.6vw,26px);font-weight:600;text-align:center;margin:0;line-height:1.35}
+.gap{display:inline-block;min-width:4.5em;border-bottom:4px dashed var(--muted);color:var(--earth);text-align:center;font-weight:700}
+.big{font-size:clamp(30px,8vw,44px);font-weight:700;text-align:center;margin:0}
+.big.he{font-family:var(--heb);direction:rtl}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.fb{min-height:1.4em;font-weight:600;color:var(--earth);margin:0;text-align:center}.fb.bad{color:var(--coral)}
+.row{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.btn{font:600 1.05rem var(--display);padding:10px 20px;min-height:46px;border-radius:14px;border:0;background:#6b4fd8;color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:#6b4fd8;border:2px solid #6b4fd8}
+.timer{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:1.2rem}
+.timer .t1{color:var(--coral);font-size:1.6rem;font-variant-numeric:tabular-nums}
+.end{text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}.stars{font-size:2.2rem}
+footer{text-align:center;color:var(--muted);font-size:.9rem}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:480px){.tab{font-size:.78rem}.t{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head><body>
+<div class="wrap">
+  <a class="home" href="/">← All lessons</a>
+  <div class="top">
+    <div><div class="brand"><b>Morah Leah</b> · Grade 8 vocabulary</div><h1>Mission: <span>Earth</span></h1><div class="heb">12 מילים חדשות — טסים הביתה לכדור הארץ</div></div>
+    <div class="score" aria-live="polite">⭐ <span id="score">0</span></div>
+  </div>
+  <div class="space" aria-label="Flight to Earth"><svg id="flight" viewBox="0 0 600 70" preserveAspectRatio="none"></svg></div>
+  <div class="tabs">
+    <button class="tab" id="t1" aria-current="true">1 · Match</button>
+    <button class="tab" id="t2" aria-current="false">2 · Sentences</button>
+    <button class="tab" id="t3" aria-current="false">3 · Opposites</button>
+    <button class="tab" id="t4" aria-current="false">4 · 60-second race</button>
+  </div>
+  <section class="card" id="stage"></section>
+  <footer>Morah Leah</footer>
+</div>
+
+<script>
+{
+const W=[["be wrong","לטעות"],["Earth","כדור הארץ"],["false","לא נכון"],["forward","קדימה"],["hearing","שמיעה"],["improve","לשפר"],
+ ["main","עיקרי"],["rarely","לעיתים נדירות"],["sight","ראייה"],["surprised","מופתע"],["the same","אותו הדבר"],["touch","מגע, לגעת"]];
+const SENT=[
+ ["Nobody is perfect. Everyone can "," sometimes.","be wrong"],
+ ["We all live on planet ",".","Earth"],
+ ["“Fish can fly.” This sentence is ",".","false"],
+ ["Don't stop! Walk "," to the door.","forward"],
+ ["Dogs have very good ",". They can hear very quiet sounds.","hearing"],
+ ["Read in English every day to "," your English.","improve"],
+ ["The "," idea of the story is friendship.","main"],
+ ["It "," snows in Tel Aviv — maybe once in 50 years.","rarely"],
+ ["Eagles have excellent ",". They can see a mouse from far away.","sight"],
+ ["I was very "," when I saw the big birthday cake!","surprised"],
+ ["Our shirts are "," color. Both are blue.","the same"],
+ ["Don't "," the stove! It's very hot.","touch"]];
+const OPP=[
+ ["false","true",["main","forward"]],["rarely","often",["quiet","small"]],["the same","different",["false","main"]],
+ ["forward","back",["up","fast"]],["be wrong","be right",["be late","be surprised"]],["improve","get worse",["get better","get up"]]];
+const TOTAL=12+12+6;
+const $=s=>document.querySelector(s),stage=$("#stage");
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let voice=null;
+const pickV=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>/en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}};
+try{pickV();speechSynthesis.onvoiceschanged=pickV}catch(e){}
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.9;if(voice)u.voice=voice;speechSynthesis.speak(u)}catch(e){}}
+let stars=0;
+function flight(){
+  const p=Math.min(1,stars/TOTAL),x=20+p*500;
+  let s="";for(let i=0;i<40;i++){const sx=(i*137)%600,sy=(i*53)%70;s+=`<circle cx="${sx}" cy="${sy}" r="${i%3?1:1.6}" fill="#fff" opacity="${.4+(i%4)*.15}"/>`}
+  s+=`<line x1="20" y1="35" x2="540" y2="35" stroke="#ffffff" stroke-opacity=".25" stroke-width="2" stroke-dasharray="4 8"/>`;
+  s+=`<circle cx="565" cy="35" r="26" fill="#2f7fd0"/><path d="M548 22 q10 6 6 16 q-4 8 6 14 q-14 2 -16 -12 q-2 -10 4 -18z M572 14 q12 4 14 16 q-8 -2 -12 4 q-6 -6 -2 -20z M566 50 q10 -4 16 2 q-8 8 -16 -2z" fill="#1fa58a"/>`;
+  s+=`<g transform="translate(${x} 35)"><path d="M-30 0 l-10 -6 v12z" fill="#ff9a3c"/><path d="M-26 -9 h30 q16 0 22 9 q-6 9 -22 9 h-30z" fill="#f1eefb" stroke="#1d1638" stroke-width="2"/><circle cx="6" cy="0" r="4.5" fill="#5ff0ff" stroke="#1d1638" stroke-width="2"/><path d="M-22 -9 l-8 -8 h10 l8 8z M-22 9 l-8 8 h10 l8 -8z" fill="#ef5b4b" stroke="#1d1638" stroke-width="2"/></g>`;
+  $("#flight").innerHTML=s;
+}
+const star=()=>{stars++;$("#score").textContent=stars;flight()};
+function setTab(n){[1,2,3,4].forEach(i=>$("#t"+i).setAttribute("aria-current",i===n))}
+function head(t,h){stage.innerHTML="";const p=el("p","instr",t);p.appendChild(el("small",null,h));stage.appendChild(p)}
+function next(label,fn){const r=el("div","row"),b=el("button","btn",label);b.onclick=fn;r.appendChild(b);stage.appendChild(r);b.focus()}
+
+/* 1 · Match */
+let M;
+function startM(){const s=shuf(W);M={sets:[s.slice(0,6),s.slice(6)],r:0};roundM()}
+function roundM(){
+  if(M.r>=2){head("Part 1 done! 🚀","סיימתם את חלק 1");next("Go to part 2 →",()=>{setTab(2);startS()});return}
+  head(`Match the English word to its meaning (${M.r+1} of 2).`,"התאימו כל מילה לפירוש שלה");
+  const set=M.sets[M.r],cols=el("div","cols"),L=el("div","col"),R=el("div","col");cols.append(L,R);stage.appendChild(cols);
+  const fb=el("p","fb");stage.appendChild(fb);
+  let a=null,b=null,left=6;const miss=new Set();
+  shuf(set).forEach(w=>{const x=el("button","t",w[0]);x.dataset.k=w[0];x.onclick=()=>pick(x,0);L.appendChild(x)});
+  shuf(set).forEach(w=>{const x=el("button","t he",w[1]);x.lang="he";x.dataset.k=w[0];x.onclick=()=>pick(x,1);R.appendChild(x)});
+  function pick(x,side){if(x.classList.contains("ok"))return;
+    if(side===0){if(a)a.classList.remove("sel");a=x;say(x.dataset.k)}else{if(b)b.classList.remove("sel");b=x}
+    x.classList.add("sel");
+    if(a&&b){const p=a,q=b;a=b=null;
+      if(p.dataset.k===q.dataset.k){[p,q].forEach(z=>{z.classList.remove("sel");z.classList.add("ok");z.disabled=true});if(!miss.has(p.dataset.k))star();
+        fb.className="fb";fb.textContent=`Yes! ${p.dataset.k} = ${q.textContent}`;if(--left===0){M.r++;next(M.r>=2?"Finish part 1":"Next 6 words →",roundM)}}
+      else{miss.add(p.dataset.k);[p,q].forEach(z=>{z.classList.remove("sel");z.classList.add("no");setTimeout(()=>z.classList.remove("no"),450)});fb.className="fb bad";fb.textContent="Not a match. Try again!"}}}
+}
+/* 2 · Sentences */
+let S;
+function startS(){S={q:shuf(SENT),i:0};roundS()}
+function roundS(){
+  if(S.i>=S.q.length){head("Part 2 done! 🚀","סיימתם את חלק 2");next("Go to part 3 →",()=>{setTab(3);startO()});return}
+  const [a,b,ans]=S.q[S.i];
+  head(`Complete the sentence (${S.i+1} of 12).`,"השלימו את המשפט");
+  const p=el("p","sent");p.append(a);const g=el("span","gap","?");p.append(g,b);stage.appendChild(p);
+  const o=el("div","opts");stage.appendChild(o);const fb=el("p","fb");stage.appendChild(fb);
+  let first=true;
+  shuf([ans,...shuf(W.map(w=>w[0]).filter(x=>x!==ans)).slice(0,3)]).forEach(x=>{const btn=el("button","t",x);btn.onclick=()=>{
+    if(x===ans){btn.classList.add("ok");o.querySelectorAll("button").forEach(z=>z.disabled=true);g.textContent=ans;if(first)star();
+      fb.className="fb";fb.textContent=first?"Perfect!":"Good!";say(a+ans+b);S.i++;next(S.i>=12?"Finish part 2":"Next",roundS)}
+    else{first=false;btn.classList.add("no");btn.disabled=true;fb.className="fb bad";fb.textContent="Read the sentence again."}};o.appendChild(btn)});
+}
+/* 3 · Opposites */
+let OP;
+function startO(){OP={q:shuf(OPP),i:0};roundO()}
+function roundO(){
+  if(OP.i>=OP.q.length){head("Part 3 done! 🚀","סיימתם את חלק 3");next("Go to the race →",()=>{setTab(4);startR()});return}
+  const [w,ans,dis]=OP.q[OP.i];
+  head(`What is the opposite? (${OP.i+1} of ${OPP.length})`,"מה ההפך?");
+  stage.appendChild(el("p","big",w));
+  const o=el("div","opts");stage.appendChild(o);const fb=el("p","fb");stage.appendChild(fb);
+  let first=true;
+  shuf([ans,...dis]).forEach(x=>{const btn=el("button","t",x);btn.onclick=()=>{
+    if(x===ans){btn.classList.add("ok");o.querySelectorAll("button").forEach(z=>z.disabled=true);if(first)star();
+      fb.className="fb";fb.textContent=`${w} ↔ ${ans}`;say(`${w}. The opposite is ${ans}.`);OP.i++;next(OP.i>=OPP.length?"Finish part 3":"Next",roundO)}
+    else{first=false;btn.classList.add("no");btn.disabled=true;fb.className="fb bad";fb.textContent="Not the opposite. Try again!"}};o.appendChild(btn)});
+}
+/* 4 · 60-second race */
+let RC,timer=null;
+function best(){try{return +localStorage.getItem("ml-earth-best")||0}catch(e){return 0}}
+function startR(){
+  clearInterval(timer);
+  head("60-second race! Read the Hebrew, tap the English word.","מרוץ 60 שניות! קראו בעברית ולחצו על המילה באנגלית");
+  stage.appendChild(el("p","fb",`Your best: ${best()}`)).style.color="var(--muted)";
+  next("Start the race 🚀",runR);
+}
+function runR(){
+  RC={t:60,pts:0,combo:0};clearInterval(timer);
+  timer=setInterval(()=>{RC.t--;const tt=$("#tt");if(tt)tt.textContent=RC.t+"s";if(RC.t<=0){clearInterval(timer);endR()}},1000);
+  qR();
+}
+function qR(){
+  const w=W[Math.random()*W.length|0];
+  head("Tap the English word!","לחצו על המילה באנגלית");
+  const tb=el("div","timer");tb.innerHTML=`<span>Points: <b id="pp">${RC.pts}</b>${RC.combo>=3?` · 🔥 x${RC.combo}`:""}</span><span class="t1" id="tt">${RC.t}s</span>`;stage.appendChild(tb);
+  const big=el("p","big he",w[1]);big.lang="he";stage.appendChild(big);
+  const o=el("div","opts");stage.appendChild(o);
+  shuf([w[0],...shuf(W.map(x=>x[0]).filter(x=>x!==w[0])).slice(0,3)]).forEach(x=>{const b=el("button","t",x);b.onclick=()=>{
+    if(RC.t<=0)return;
+    if(x===w[0]){RC.combo++;RC.pts+=RC.combo>=3?2:1;b.classList.add("ok");setTimeout(qR,250)}
+    else{RC.combo=0;b.classList.add("no");b.disabled=true}};o.appendChild(b)});
+}
+function endR(){
+  const old=best(),rec=RC.pts>old;if(rec){try{localStorage.setItem("ml-earth-best",RC.pts)}catch(e){}}
+  stage.innerHTML="";const e=el("div","end");
+  const k=stars>=27?3:stars>=20?2:1;
+  e.append(el("div","stars","⭐".repeat(k)+"☆".repeat(3-k)),el("p","instr",stars>=TOTAL?"Mission complete! Welcome home to Earth! 🌍":"Mission complete! 🌍"),
+    el("p",null,`Race: ${RC.pts} points${rec?" — a new record! 🏆":` · Best: ${Math.max(old,RC.pts)}`}`),el("p",null,`Stars: ${stars} of ${TOTAL}`));
+  const r=el("div","row");r.style.justifyContent="center";
+  const a=el("button","btn","Race again");a.onclick=()=>{setTab(4);runR()};
+  const b=el("button","btn ghost","Start the mission again");b.onclick=()=>{stars=0;$("#score").textContent=0;flight();setTab(1);startM()};
+  r.append(a,b);e.appendChild(r);stage.appendChild(e);say(rec?"New record!":"Mission complete!");
+}
+$("#t1").onclick=()=>{clearInterval(timer);setTab(1);startM()};
+$("#t2").onclick=()=>{clearInterval(timer);setTab(2);startS()};
+$("#t3").onclick=()=>{clearInterval(timer);setTab(3);startO()};
+$("#t4").onclick=()=>{setTab(4);startR()};
+flight();startM();
+}
+</script>
+</body></html>
