@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zoo Cam LIVE · English with Morah Leah</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@500;700&display=swap">
+<style>
+/* VOICE: easy, funny, game-like — for students who need small steps and quick wins.
+   IDEA: a live zoo camera: animals are doing things right now.
+   PICTURE: the "LIVE" camera screen with a moving animal on every task.
+   COLOUR and TYPE: jungle green, banana yellow, red REC dot; three colour blocks for who / is / -ing.
+   LAYOUT: header, tabs, one card: camera screen on top, big blocks below. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#eef7e8,#141c14);--card:light-dark(#ffffff,#1f2a1f);--ink:light-dark(#1f2a1c,#eef5ea);--muted:light-dark(#5b6b55,#aebda8);
+  --line:light-dark(#d4e8c8,#34452f);--tile:light-dark(#f6fbf2,#273526);--jungle:#2e8b3e;--rec:#e8453c;--okbg:light-dark(#d9f5e2,#173d22);--nobg:light-dark(#fde3e1,#47252a);
+  --who:#5b5bd6;--be:#e8890c;--ing:#1f9a8a;--gold:#f5b400;
+  --display:"Fredoka",system-ui,sans-serif;--heb:"Rubik","Arial Hebrew",Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 var(--display);padding:18px max(16px,4vw) 36px}
+.wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.home{font-weight:600;color:var(--jungle);text-decoration:none;padding:6px 0;align-self:flex-start}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.brand b{color:var(--rec)}
+h1{font-size:clamp(30px,6vw,42px);line-height:1.05;margin:0}h1 span{color:var(--rec)}
+.heb{font-family:var(--heb);direction:rtl;unicode-bidi:isolate;color:var(--muted);font-weight:500}
+.score{display:flex;align-items:center;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:700;font-size:20px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.tab{font:600 .9rem var(--display);padding:8px 4px;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--tile);color:var(--muted);cursor:pointer;line-height:1.15}
+.tab[aria-current=true]{border-color:var(--jungle);color:var(--jungle);background:var(--card)}
+.card{background:var(--card);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 3px 0 var(--line)}
+.instr{font-weight:600;font-size:1.15rem;margin:0}.instr small{display:block;font-family:var(--heb);direction:rtl;text-align:right;font-size:.9rem;color:var(--muted);font-weight:500}
+.bar{height:10px;border-radius:99px;background:var(--tile);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--jungle);border-radius:99px;transition:width .3s}
+.cam{position:relative;background:#1b1b1b;border-radius:18px;padding:8px}
+.cam svg{display:block;width:100%;height:auto;border-radius:12px}
+.cam .live{position:absolute;top:16px;left:18px;background:rgba(0,0,0,.55);color:#fff;font-weight:700;font-size:.85rem;padding:2px 10px;border-radius:99px;display:flex;align-items:center;gap:6px}
+.cam .live i{width:10px;height:10px;border-radius:50%;background:var(--rec);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+.formula{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;font-weight:700;font-size:1.15rem}
+.blk{padding:8px 14px;border-radius:14px;color:#fff;font-weight:700}
+.blk.who{background:var(--who)}.blk.be{background:var(--be)}.blk.ing{background:var(--ing)}.blk.not{background:var(--rec)}
+.ex{background:var(--tile);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.ex p{margin:0;font-size:1.1rem}
+.ex b.w{color:var(--who)}.ex b.b{color:var(--be)}.ex b.i{color:var(--ing)}.ex b.n{color:var(--rec)}
+.slots{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:56px;align-items:center}
+.slot{min-width:84px;height:50px;border-radius:14px;border:3px dashed var(--line)}
+.tiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.tile{font:700 1.3rem var(--display);min-height:54px;padding:8px 18px;border-radius:14px;border:3px solid var(--line);background:var(--tile);color:var(--ink);cursor:pointer}
+.tile.who{border-color:var(--who)}.tile.be{border-color:var(--be)}.tile.ing{border-color:var(--ing)}
+.tile:disabled{opacity:.25;cursor:default}.tile.ok:disabled{opacity:1}
+.tile.no{border-color:var(--rec);background:var(--nobg);animation:shake .35s}.tile.ok{border-color:var(--jungle);background:var(--okbg);color:var(--jungle)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.big{font-size:clamp(34px,9vw,48px);font-weight:700;text-align:center;margin:0}
+.sent{font-size:clamp(22px,5vw,28px);font-weight:700;text-align:center;margin:0}
+.fb{min-height:1.4em;font-weight:600;color:var(--jungle);margin:0;text-align:center;font-size:1.1rem}.fb.bad{color:var(--rec)}
+.row{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.btn{font:600 1.05rem var(--display);padding:10px 20px;min-height:46px;border-radius:14px;border:0;background:var(--jungle);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--jungle);border:2px solid var(--jungle)}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.yn .tile{font-size:1.4rem}.yn .y{border-color:var(--jungle);color:var(--jungle)}.yn .n{border-color:var(--rec);color:var(--rec)}
+.end{text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}.stars{font-size:2.2rem}
+footer{text-align:center;color:var(--muted);font-size:.9rem}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* animations inside the camera */
+.bob{animation:bob 1s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-6px)}}
+.run{animation:run 1.6s ease-in-out infinite alternate}@keyframes run{to{transform:translateX(70px)}}
+.hop{animation:hop .7s ease-in-out infinite alternate}@keyframes hop{to{transform:translateY(-34px)}}
+.hop2{animation:hop .7s .35s ease-in-out infinite alternate}
+.wig{animation:wig .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}@keyframes wig{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+.swim{animation:swim 2s ease-in-out infinite alternate}@keyframes swim{to{transform:translateX(40px)}}
+.up{animation:up 2s linear infinite}@keyframes up{from{transform:translateY(0);opacity:1}to{transform:translateY(-40px);opacity:0}}
+.up2{animation:up 2s 1s linear infinite}
+@media(max-width:480px){.tab{font-size:.78rem}.tile{font-size:1.15rem;padding:8px 12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head><body>
+<div class="wrap">
+  <a class="home" href="/">← All lessons</a>
+  <div class="top">
+    <div><div class="brand"><b>Morah Leah</b> · Present Progressive</div><h1>Zoo Cam <span>LIVE</span></h1><div class="heb">מה החיות עושות עכשיו?</div></div>
+    <div class="score" aria-live="polite">⭐ <span id="score">0</span></div>
+  </div>
+  <div class="tabs">
+    <button class="tab" id="t0" aria-current="true">How?</button>
+    <button class="tab" id="t1" aria-current="false">1 · Add -ing</button>
+    <button class="tab" id="t2" aria-current="false">2 · What are they doing?</button>
+    <button class="tab" id="t3" aria-current="false">3 · Yes or no?</button>
+  </div>
+  <section class="card" id="stage"></section>
+  <footer>Morah Leah</footer>
+</div>
+
+<script>
+{
+const O="#1f2a1c";
+const $=s=>document.querySelector(s),stage=$("#stage");
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let voice=null;
+const pickV=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>/en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}};
+try{pickV();speechSynthesis.onvoiceschanged=pickV}catch(e){}
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.82;if(voice)u.voice=voice;speechSynthesis.speak(u)}catch(e){}}
+let stars=0;const star=()=>{stars++;$("#score").textContent=stars};
+function setTab(n){[0,1,2,3].forEach(i=>$("#t"+i).setAttribute("aria-current",i===n))}
+function head(t,h,done,total){stage.innerHTML="";const p=el("p","instr",t);p.appendChild(el("small",null,h));stage.appendChild(p);
+  if(total){const b=el("div","bar"),i=el("i");i.style.width=(100*done/total)+"%";b.appendChild(i);stage.appendChild(b)}}
+function next(label,fn){const r=el("div","row"),b=el("button","btn",label);b.onclick=fn;r.appendChild(b);stage.appendChild(r);b.focus()}
+
+/* ---------- animals ---------- */
+const C=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${O}" stroke-width="3"/>`;
+const E=(x,y,rx,ry,f)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" stroke="${O}" stroke-width="3"/>`;
+const P=(d,f)=>`<path d="${d}" fill="${f}" stroke="${O}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+const eyes=(x1,x2,y,closed)=>closed?P(`M${x1-4} ${y} q4 3 8 0 M${x2-4} ${y} q4 3 8 0`,"none"):`<circle cx="${x1}" cy="${y}" r="3.2" fill="${O}"/><circle cx="${x2}" cy="${y}" r="3.2" fill="${O}"/>`;
+function animal(k,x,y,s=1,o={}){
+  let g="";
+  if(k==="monkey") g=P("M18 30 q30 10 22 -20","none")+E(0,26,22,26,"#8a5a2b")+C(-19,-16,8,"#8a5a2b")+C(19,-16,8,"#8a5a2b")+C(0,-14,18,"#8a5a2b")+E(0,-9,12,10,"#f1c19a")+eyes(-6,6,-16,o.closed)+P("M-5 -3 q5 4 10 0","none");
+  if(k==="cat") g=P("M20 34 q26 0 22 -26","none")+E(0,28,24,20,"#f39a3d")+P("M-15 -22 L-12 -40 L-3 -28 Z M15 -22 L12 -40 L3 -28 Z","#f39a3d")+C(0,-12,18,"#f39a3d")+eyes(-7,7,-14,o.closed)+P("M-3 -6 l3 2 3 -2 M-8 -6 h-12 M8 -6 h12","none");
+  if(k==="dog") g=E(0,22,28,16,"#c8925a")+C(24,-6,16,"#c8925a")+E(14,-8,6,12,"#8a5a2b")+eyes(22,32,-9,o.closed)+`<circle cx="40" cy="-2" r="3.5" fill="${O}"/>`+P("M-14 36 l-6 12 M-2 36 l4 12 M10 36 l-4 12 M20 34 l6 12","none")+P("M-28 18 q-14 -6 -12 -20","none");
+  if(k==="bird") g=E(0,6,17,13,"#2f7fd0")+C(14,-8,10,"#2f7fd0")+P(o.sing?"M23 -10 l10 -3 M23 -6 l10 3":"M23 -8 l9 2 -9 2 z","#ffb347")+`<circle cx="16" cy="-10" r="2.6" fill="${O}"/>`+P("M-8 2 q8 -12 16 0","#5fa9ef")+P("M-2 18 v8 M6 18 v8","none");
+  if(k==="penguin") g=E(0,10,18,26,"#222")+E(0,14,11,18,"#fff")+C(0,-20,13,"#222")+eyes(-5,5,-22,o.closed).replace(/fill="#1f2a1c"/g,'fill="#fff"')+P("M-4 -15 l4 5 4 -5 z","#ffa13c");
+  if(k==="bear") g=E(0,26,26,28,"#6b4423")+C(-15,-28,8,"#6b4423")+C(15,-28,8,"#6b4423")+C(0,-14,20,"#6b4423")+E(0,-8,9,7,"#c8925a")+eyes(-7,7,-18,o.closed)+`<circle cx="0" cy="-10" r="3" fill="${O}"/>`+P("M-26 14 l-16 -18 M26 14 l16 -18","none");
+  if(k==="frog") g=E(0,10,26,16,"#4caf50")+C(-12,-8,8,"#4caf50")+C(12,-8,8,"#4caf50")+`<circle cx="-12" cy="-9" r="3.2" fill="${O}"/><circle cx="12" cy="-9" r="3.2" fill="${O}"/>`+P("M-10 8 q10 7 20 0","none")+P("M-24 18 l-10 8 M24 18 l10 8","none");
+  if(k==="rabbit") g=E(-7,-38,6,18,"#c9ccd6")+E(7,-38,6,18,"#c9ccd6")+E(0,22,20,22,"#c9ccd6")+C(0,-12,15,"#c9ccd6")+eyes(-6,6,-14,o.closed)+`<circle cx="0" cy="-7" r="2.6" fill="#ff8fb1"/>`+C(-18,32,6,"#fff");
+  return `<g transform="translate(${x} ${y}) scale(${s})">${g}</g>`;
+}
+const notes=(x,y,cls)=>`<g class="${cls}"><text x="${x}" y="${y}" font-size="26" fill="#ffd23f" stroke="${O}" stroke-width="1">♪</text></g>`;
+const SCENES={
+ eating:()=>`<rect width="320" height="190" fill="#bfe6a8"/><rect y="150" width="320" height="40" fill="#7cc46a"/>`+animal("monkey",150,104,1.25)+`<g class="bob">${P("M178 92 q22 -6 30 -30 q4 10 -6 26 q-10 12 -24 10 z","#ffd23f")}</g>`,
+ sleeping:()=>`<rect width="320" height="190" fill="#3b3f7a"/><circle cx="270" cy="40" r="18" fill="#fff6c9"/><rect y="150" width="320" height="40" fill="#5a4f8f"/>`+E(150,150,90,14,"#7b52d6")+animal("cat",150,110,1.2,{closed:1})+`<g class="up"><text x="190" y="80" font-size="26" font-weight="700" fill="#fff">Z</text></g><g class="up2"><text x="210" y="62" font-size="20" font-weight="700" fill="#fff">z</text></g>`,
+ running:()=>`<rect width="320" height="190" fill="#cfe9ff"/><rect y="150" width="320" height="40" fill="#8fd17a"/><g class="run">${P("M50 100 h-30 M54 112 h-36 M50 124 h-26","none")}${animal("dog",90,110,1.2)}</g>`,
+ singing:()=>`<rect width="320" height="190" fill="#cfe9ff"/><path d="M30 140 q140 -20 260 0" fill="none" stroke="#8a5a2b" stroke-width="8" stroke-linecap="round"/>`+animal("bird",120,112,1.3,{sing:1})+animal("bird",210,112,1.3,{sing:1})+notes(150,80,"up")+notes(240,80,"up2"),
+ swimming:()=>`<rect width="320" height="190" fill="#9ad9f5"/><rect y="110" width="320" height="80" fill="#2f9fd8"/><g class="swim">${animal("penguin",100,110,1.1)}${animal("penguin",180,118,1.1)}</g>`+[30,110,190,270].map(x=>P(`M${x} 112 q20 -10 40 0`,"none")).join(""),
+ dancing:()=>`<rect width="320" height="190" fill="#3a2a5a"/>`+[[40,30,"#ff7eb6"],[90,60,"#ffd23f"],[250,40,"#5fd3ff"],[280,90,"#ff7eb6"],[60,120,"#5fd3ff"]].map(([x,y,c])=>`<path d="M${x} ${y-8} l3 6 7 1 -5 5 1 7 -6 -3 -6 3 1 -7 -5 -5 7 -1z" fill="${c}"/>`).join("")+`<rect y="158" width="320" height="32" fill="#5b3f8f"/><g class="wig">${animal("bear",160,110,1.15)}</g>`,
+ jumping:()=>`<rect width="320" height="190" fill="#cfe9ff"/><rect y="150" width="320" height="40" fill="#7cc46a"/>${E(160,160,110,12,"#5a9bd5")}<g class="hop">${animal("frog",115,140,1.1)}</g><g class="hop2">${animal("frog",205,140,1.1)}</g>`,
+ drinking:()=>`<rect width="320" height="190" fill="#ffe9d6"/><rect y="150" width="320" height="40" fill="#f3c9a0"/>`+animal("rabbit",130,112,1.25)+`<g class="bob">${P("M170 110 h40 l-6 40 h-28 z","#fff")}<rect x="174" y="120" width="32" height="26" fill="#ff9a3c"/>${P("M196 112 l14 -40","none")}</g>`
+};
+function cam(k){const d=el("div","cam");d.innerHTML=`<div class="live"><i></i>LIVE</div><svg viewBox="0 0 320 190" aria-hidden="true">${SCENES[k]()}</svg>`;return d}
+/* who, be, verb-ing, Hebrew pronoun for the answer */
+const ZOO=[
+ ["eating","The monkey","is","eating","It"],["sleeping","The cat","is","sleeping","It"],["running","The dog","is","running","It"],
+ ["singing","The birds","are","singing","They"],["swimming","The penguins","are","swimming","They"],["dancing","The bear","is","dancing","It"],
+ ["jumping","The frogs","are","jumping","They"],["drinking","The rabbit","is","drinking","It"]];
+
+/* ---------- 0 · How? ---------- */
+function showHow(){
+  head("Present Progressive = what is happening NOW","מה קורה עכשיו");
+  stage.appendChild(cam("dancing"));
+  const f=el("div","formula");f.innerHTML=`<span class="blk who">Who?</span>+<span class="blk be">am / is / are</span>+<span class="blk ing">verb + ing</span>`;stage.appendChild(f);
+  const ex=el("div","ex");ex.innerHTML=`<p><b class="w">I</b> <b class="b">am</b> <b class="i">dancing</b>.</p><p><b class="w">The bear</b> <b class="b">is</b> <b class="i">dancing</b>.</p><p><b class="w">The frogs</b> <b class="b">are</b> <b class="i">jumping</b>.</p>
+  <p style="margin-top:6px">✗ <b class="w">The bear</b> <b class="n">isn't</b> <b class="i">sleeping</b>. · <b class="w">The frogs</b> <b class="n">aren't</b> <b class="i">swimming</b>.</p>`;stage.appendChild(ex);
+  const r=el("div","row");const l=el("button","btn ghost","🔊 Listen");l.onclick=()=>say("The bear is dancing. The frogs are jumping. The bear isn't sleeping. The frogs aren't swimming.");
+  const b=el("button","btn","Start →");b.onclick=()=>{setTab(1);startA()};r.append(l,b);stage.appendChild(r);
+}
+/* ---------- 1 · Add -ing ---------- */
+const ING=[["eat","eating",["eatting","eat"]],["sleep","sleeping",["sleepping","sleep"]],["play","playing",["plaing","play"]],["read","reading",["readding","read"]],
+ ["sing","singing",["sing","singging"]],["drink","drinking",["drink","drinkking"]],["jump","jumping",["jump","jumpping"]],["dance","dancing",["danceing","dance"]],
+ ["run","running",["runing","run"]],["swim","swimming",["swiming","swim"]]];
+let A;
+function startA(){A={q:shuf(ING),i:0};roundA()}
+function roundA(){
+  if(A.i>=A.q.length){head("Great! Now watch the Zoo Cam 🎥","עכשיו צפו במצלמת גן החיות",1,1);next("Go to part 2 →",()=>{setTab(2);startB()});return}
+  const [v,ans,dis]=A.q[A.i];
+  head("Add -ing. Which one is right?","הוסיפו ing. מה נכון?",A.i,A.q.length);
+  stage.appendChild(el("p","big",v+" + ing"));
+  if(v==="dance") stage.appendChild(el("p","fb","Tip: dance → no “e” → danc + ing")).style.color="var(--muted)";
+  if(v==="run"||v==="swim") stage.appendChild(el("p","fb",`Tip: ${v} → double the last letter!`)).style.color="var(--muted)";
+  const t=el("div","tiles");stage.appendChild(t);const fb=el("p","fb");stage.appendChild(fb);let first=true;
+  shuf([ans,...dis]).forEach(x=>{const b=el("button","tile ing",x);b.onclick=()=>{
+    if(x===ans){b.classList.add("ok");t.querySelectorAll("button").forEach(z=>z.disabled=true);if(first)star();fb.className="fb";fb.textContent="Yes! "+ans;say(ans);A.i++;next(A.i>=A.q.length?"Finish":"Next",roundA)}
+    else{first=false;b.classList.add("no");b.disabled=true;fb.className="fb bad";fb.textContent="Look at the letters again!"}};t.appendChild(b)});
+}
+/* ---------- 2 · Build the sentence ---------- */
+let B;
+function startB(){B={q:shuf(ZOO),i:0};roundB()}
+function roundB(){
+  if(B.i>=B.q.length){head("Super! Now: yes or no? 🎥","עכשיו: כן או לא?",1,1);next("Go to part 3 →",()=>{setTab(3);startC()});return}
+  const [k,who,be,ing]=B.q[B.i];
+  head("What are they doing? Tap the blocks in order.","מה הן עושות? לחצו על הקוביות לפי הסדר",B.i,B.q.length);
+  stage.appendChild(cam(k));
+  const target=[["who",who],["be",be],["ing",ing]];
+  const sl=el("div","slots");const slots=target.map(()=>{const s=el("span","slot");sl.appendChild(s);return s});stage.appendChild(sl);
+  const wrongBe=be==="is"?"are":"is";
+  const t=el("div","tiles");stage.appendChild(t);const fb=el("p","fb");stage.appendChild(fb);
+  let pos=0,first=true;
+  shuf([...target,["be",wrongBe]]).forEach(([cls,txt])=>{const b=el("button","tile "+cls,txt);b.onclick=()=>{
+    if(txt===target[pos][1]&&cls===target[pos][0]){slots[pos].replaceWith(el("span","blk "+cls,txt));b.disabled=true;pos++;
+      if(pos===3){t.querySelectorAll("button").forEach(z=>z.disabled=true);if(first)star();const s=`${who} ${be} ${ing}.`;fb.className="fb";fb.textContent=s+" ✓";say(s);B.i++;next(B.i>=B.q.length?"Finish":"Next",roundB)}}
+    else{first=false;b.classList.add("no");setTimeout(()=>b.classList.remove("no"),400);fb.className="fb bad";
+      fb.textContent=pos===0?"Start with WHO.":pos===1?`One or many? ${who} → is or are?`:"What are they doing? Look!"}};t.appendChild(b)});
+}
+/* ---------- 3 · Yes or no? ---------- */
+const YN=[["sleeping","The cat","is","running",false],["eating","The monkey","is","eating",true],["singing","The birds","are","swimming",false],["running","The dog","is","sleeping",false],
+ ["swimming","The penguins","are","swimming",true],["dancing","The bear","is","eating",false],["jumping","The frogs","are","jumping",true],["drinking","The rabbit","is","dancing",false]];
+let Cq;
+function startC(){Cq={q:shuf(YN),i:0};roundC()}
+function roundC(){
+  if(Cq.i>=Cq.q.length) return finish();
+  const [k,who,be,ing,ok]=Cq.q[Cq.i],real=ZOO.find(z=>z[0]===k);
+  head("Look at the camera. Is it true?","הסתכלו במצלמה. זה נכון?",Cq.i,Cq.q.length);
+  stage.appendChild(cam(k));
+  const s=`${who} ${be} ${ing}.`;stage.appendChild(el("p","sent",s));
+  const yn=el("div","yn");stage.appendChild(yn);const fb=el("p","fb");stage.appendChild(fb);let first=true;
+  [["✓ Yes",true,"y"],["✗ No",false,"n"]].forEach(([l,v,c])=>{const b=el("button","tile "+c,l);b.onclick=()=>{
+    if(v===ok){yn.querySelectorAll("button").forEach(z=>z.disabled=true);b.classList.add("ok");
+      if(ok){if(first)star();fb.className="fb";fb.textContent=`Yes, ${who.toLowerCase()} ${be} ${ing}!`;say(s);Cq.i++;next(Cq.i>=Cq.q.length?"Finish":"Next",roundC)}
+      else{fb.className="fb bad";fb.textContent="Right, it's not true! Say it with NOT:";negC(who,be,ing,real,first)}}
+    else{first=false;b.classList.add("no");setTimeout(()=>b.classList.remove("no"),400);fb.className="fb bad";fb.textContent="Look at the camera again!"}};yn.appendChild(b)});
+  say(s);
+}
+function negC(who,be,ing,real,first0){
+  let first=first0;const neg=be==="is"?"isn't":"aren't";
+  const p=el("p","sent");p.append(who+" ");const g=el("span","slot");g.style.display="inline-block";g.style.verticalAlign="middle";p.append(g," "+ing+".");stage.appendChild(p);
+  const t=el("div","tiles");stage.appendChild(t);const fb=el("p","fb");stage.appendChild(fb);
+  shuf(["isn't","aren't"]).forEach(x=>{const b=el("button","tile",x);b.style.borderColor="var(--rec)";b.onclick=()=>{
+    if(x===neg){t.querySelectorAll("button").forEach(z=>z.disabled=true);g.replaceWith(el("span","blk not",x));if(first)star();
+      const s=`${who} ${neg} ${ing}. ${real[4]}'s ${real[3]}!`.replace("They's","They're").replace("It's","It's");fb.className="fb";fb.textContent=s;say(s);Cq.i++;next(Cq.i>=Cq.q.length?"Finish":"Next",roundC)}
+    else{first=false;b.classList.add("no");setTimeout(()=>b.classList.remove("no"),400);fb.className="fb bad";fb.textContent=`One or many? ${who}`}};t.appendChild(b)});
+}
+function finish(){
+  stage.innerHTML="";const e=el("div","end");const k=stars>=24?3:stars>=17?2:1;
+  e.append(el("div","stars","⭐".repeat(k)+"☆".repeat(3-k)),cam("dancing"),el("p","instr","The zoo animals are clapping for you! 👏"),el("p","heb","כל הכבוד!"),el("p",null,`Stars: ${stars} of 26`));
+  const b=el("button","btn","Play again");b.onclick=()=>{stars=0;$("#score").textContent=0;setTab(1);startA()};e.appendChild(b);stage.appendChild(e);say("Great job! The animals are clapping for you!");
+}
+$("#t0").onclick=()=>{setTab(0);showHow()};
+$("#t1").onclick=()=>{setTab(1);startA()};
+$("#t2").onclick=()=>{setTab(2);startB()};
+$("#t3").onclick=()=>{setTab(3);startC()};
+showHow();
+}
+</script>
+</body></html>
