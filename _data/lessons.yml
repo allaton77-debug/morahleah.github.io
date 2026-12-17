@@ -3,6 +3,13 @@
 # icon can be: hanukkah, bag, house, letters, book, star
 # group: which section the game is in (see groups.yml). No group line = "More games".
 
+- title: Healthy Eater Challenge
+  group: grade7
+  url: /healthy-eater
+  text: "Healthy or junk food? Always, sometimes, never — and a quiz about you!"
+  color: "#2e9a4a"
+  icon: salad
+
 - title: Zoo Cam LIVE
   group: grade8
   url: /zoo-cam
