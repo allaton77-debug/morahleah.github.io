@@ -3,6 +3,13 @@
 # icon can be: hanukkah, bag, house, letters, book, star
 # group: which section the game is in (see groups.yml). No group line = "More games".
 
+- title: "Secret Agents: Who is it?"
+  group: grade6
+  url: /agents
+  text: "TO BE questions: Is he happy? Are they at home? Ask, answer and find the secret agent!"
+  color: "#3f2d73"
+  icon: star
+
 - title: In the Bathroom
   group: grade6
   url: /bathroom
