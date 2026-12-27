@@ -10,6 +10,13 @@
   color: "#11508a"
   icon: house
 
+- title: In the Bathroom
+  group: grade6
+  url: /bathroom
+  text: "17 bathroom words: find, match, spell, then tidy up the messy bathroom!"
+  color: "#11508a"
+  icon: house
+
 - title: Healthy Eater Challenge
   group: grade7
   url: /healthy-eater
