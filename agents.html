@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Secret Agents: Who is it? · English with Morah Leah</title>
+<meta name="description" content="A guessing game for TO BE questions: Am I? Is he? Is she? Are they?">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#2d2846;--deep:#3f2d73;--mid:#6d4fa8;--pale:#f3eefb;--or:#f07a2e;--sun:#ffd34e;--red:#d6383e;--ok:#167a48;--am:#d6383e;--is:#2f6fd6;--are:#16834b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--deep);color:var(--ink);font:500 17px/1.35 Fredoka,Rubik,Arial,sans-serif;overflow-x:clip}
+.w{max-width:860px;margin:auto;padding:10px 14px 28px;display:grid;gap:10px}
+button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px;border-radius:12px;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+[hidden]{display:none!important}
+header{display:flex;justify-content:space-between;align-items:end;gap:8px;color:#fff}
+header a{color:var(--sun);text-decoration:none;font-weight:600;font-size:15px;display:inline-block;padding:4px 0}
+h1{margin:0;font-size:clamp(25px,5vw,38px);line-height:1.05;font-weight:700}
+header p{margin:0;font-size:14px;color:#d9cdf5}
+#heb{background:#fff;color:var(--ink);padding:6px 14px;font-size:16px}#heb[aria-pressed=true]{background:var(--sun)}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+nav button{background:#2c1f55;color:#fff;padding:5px 2px;font-size:clamp(12px,2.3vw,17px);line-height:1.15;font-weight:600}
+nav button[aria-current=true]{background:var(--sun);color:var(--ink)}
+nav span{display:block;font-size:13px;letter-spacing:1px}
+#talk{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:center}
+#talk img{width:84px;display:block}
+#bub{background:#fff;border-radius:18px;padding:10px 16px;min-height:92px;display:grid;align-content:center;gap:2px;position:relative}
+#bub::before{content:"";position:absolute;left:-13px;top:38px;border:8px solid transparent;border-right-color:#fff}
+#say1{margin:0;font-size:clamp(21px,4vw,28px);font-weight:700;line-height:1.15}
+#say2{margin:0;font-size:16px;color:#564f73}
+#say2.no{color:#b3262c;font-weight:600}#say2.ok{color:var(--ok);font-weight:600}
+#board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.c{background:#fff;padding:0 0 3px;overflow:hidden;border-radius:14px;font-weight:600;font-size:clamp(13px,2.6vw,18px);line-height:1.2;border:4px solid #fff}
+.c svg{display:block;width:100%;height:auto}
+#board.pick .c:not(.shut){border-color:var(--sun)}
+.c.shut{background:var(--mid);border-color:var(--mid);color:transparent;cursor:default}
+.c.shut svg{visibility:hidden}
+.c.shut{background:var(--mid) radial-gradient(circle at 50% 45%,#8f74c8 0 26%,transparent 27%)}
+.c.bad{animation:sh .35s}.c.me,.c.win{border-color:var(--or);background:#ffe3cf}
+@keyframes sh{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+#panel{background:var(--pale);border-radius:18px;padding:12px;display:grid;gap:10px}
+#line{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;font-size:clamp(20px,4vw,27px);font-weight:700}
+.slot{min-width:74px;height:46px;border-bottom:4px solid var(--or);display:grid;place-items:center;padding:0 8px}
+.slot.top{min-width:110px}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.t{font-weight:700;font-size:20px;padding:6px 18px;color:#fff;background:var(--mid)}
+.t.am{background:var(--am)}.t.is{background:var(--is)}.t.are{background:var(--are)}
+.t:disabled{opacity:.3}
+.chip{background:#fff;border:2px solid #b9aedb;padding:5px 13px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--sun);border-color:#d9a400}
+.chip:disabled{opacity:.35;text-decoration:line-through;cursor:default}
+.chip small,.t small{display:block;font-weight:500;font-size:14px;line-height:1.1}
+.big{background:var(--or);color:#2a1204;font-weight:700;padding:8px 22px;font-size:19px}
+.lite{background:#fff;padding:8px 16px;font-weight:600}
+#stars{font-size:44px;line-height:1;letter-spacing:6px;color:#c98a00;text-align:center}
+@media(min-width:700px){#talk{grid-template-columns:120px minmax(0,1fr)}#talk img{width:120px}#bub::before{top:46px}#board{gap:10px}}
+@media(min-width:860px){.w{max-width:1120px;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}header,nav,#talk{grid-column:1/-1}#talk{grid-template-columns:96px minmax(0,1fr)}#talk img{width:96px}#bub::before{top:38px}#panel{align-content:center}}
+@media(max-width:480px){.chip{padding:4px 10px;font-size:15px}.t{padding:5px 15px}#panel{padding:8px;gap:8px}#panel .row{gap:6px}.big{padding:6px 18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="w">
+<header><div><a href="/">← All lessons</a><h1>Secret Agents: Who is it?</h1><p>English with Morah Leah</p></div><button id="heb" lang="he" aria-pressed="false">עברית</button></header>
+<nav id="nav" aria-label="Cases"></nav>
+<div id="talk"><img src="data:image/png;base64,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" alt="Ollie the owl"><div id="bub" role="status"><p id="say1"></p><p id="say2"></p></div></div>
+<div id="board"></div>
+<div id="panel"></div>
+</div>
+<script>
+{
+const $=i=>document.getElementById(i),mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const CASES=[
+ {t:'Who is he?',p:'he',v:'Is',n:"isn't",y:'is',ans:'he',h:'מי הוא? שאלו שאלות וגלו את הסוכן'},
+ {t:'Who is she?',p:'she',v:'Is',n:"isn't",y:'is',ans:'she',h:'מי היא? שאלו שאלות וגלו את הסוכנת'},
+ {t:'Who are they?',p:'they',v:'Are',n:"aren't",y:'are',ans:'they',h:'מי הם? שאלו שאלות וגלו את הסוכנים'},
+ {t:'Who am I?',p:'I',v:'Am',n:"aren't",y:'are',ans:'you',h:'מי אני? שאלו את אולי וגלו מי אתם'},
+ {t:'Who are you?',p:'you',v:'Are',h:'בחרו סוכן סודי. אולי ינסה לנחש!'}];
+/* words: [he, she, they] in Hebrew */
+const HE={happy:['שמח','שמחה','שמחים'],sad:['עצוב','עצובה','עצובים'],angry:['כועס','כועסת','כועסים'],old:['זקן','זקנה','זקנים'],young:['צעיר','צעירה','צעירים'],
+ 'at school':['בבית הספר'],'at the beach':['בחוף הים'],'at home':['בבית'],'a cook':['טבח','טבחית'],'a doctor':['רופא','רופאה'],'a king':['מלך'],'a queen':['','מלכה'],cooks:['','','טבחים'],doctors:['','','רופאים'],'a boy':['בן'],'a girl':['בת']};
+const BOYS=['Dan','Tom','Ben','Adam','Max','Sam','Leo','Guy'],GIRLS=['Maya','Dana','Noa','Anna','Lily','Emma','Ruth','Shir'];
+let g=0,he=false,stars=[0,0,0,0,0],deck=[],secret=null,topic='',built=[],used=[],phase='',asked=0,miss=0,need=[],run=0,tries=0;
+try{const s=JSON.parse(localStorage.agentStars);if(Array.isArray(s)&&s.length==5)stars=s.map(x=>+x||0)}catch{}
+const later=(f,t)=>{const r=run;setTimeout(()=>r==run&&f(),t)};
+const speak=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)}catch{}};
+const say=(a,b='',c='')=>{$('say1').textContent=a;$('say2').textContent=b;$('say2').className=c};
+const he1=w=>{const a=HE[w];if(!a)return'';return a[g==2?2:g==1?1:0]||a[0]||a[1]||a[2]};
+const hs=w=>he?`<small lang="he" dir="rtl">${he1(w)}</small>`:'';
+
+/* ---- drawings ---- */
+const SKIN=['#fbd7ba','#f3c9a2','#c8946c','#8f5f3f'],HAIR=['#6f4322','#cb6026','#2a1f1f','#e0ab3c'],SHIRT=['#4696ee','#ff78a9','#ffc83c','#2fa86a','#e5604d','#8a63d2'];
+const BG={'at school':'<rect width="100" height="100" fill="#f7e3b8"/><rect x="5" y="6" width="90" height="42" rx="3" fill="#2f6b4f" stroke="#a5682f" stroke-width="4"/><path d="M11 18h16M11 26h11M74 18h14" stroke="#fff" stroke-width="3" stroke-linecap="round"/>',
+ 'at the beach':'<rect width="100" height="100" fill="#a8e2f7"/><circle cx="16" cy="15" r="10" fill="#ffd34e"/><rect y="48" width="100" height="26" fill="#2f8fd0"/><path d="M0 52q8-6 16 0t16 0 16 0 16 0 16 0 16 0 16 0" fill="none" stroke="#fff" stroke-width="3"/><rect y="70" width="100" height="30" fill="#f6d998"/>',
+ 'at home':'<rect width="100" height="100" fill="#f7c9d3"/><rect x="5" y="8" width="24" height="28" fill="#cdeefb" stroke="#fff" stroke-width="4"/><path d="M17 8v28M5 22h24" stroke="#fff" stroke-width="3"/><path d="M79 14h12l5 14H74z" fill="#ffd34e"/><path d="M85 28v28" stroke="#8a5a2f" stroke-width="3"/><rect y="56" width="100" height="44" rx="10" fill="#2b9aa0"/>'};
+function person(o){const old=o.age=='old',h=old?'#d5d8e0':o.hair,job=o.job,girl=o.girl;let s='';
+ if(girl)s+=old?`<circle cx="50" cy="17" r="10" fill="${h}"/>`:`<path d="M24 42q-10 30-2 44h14V40zM76 42q10 30 2 44H64V40z" fill="${h}"/>`;
+ const coat=job=='doctor'||job=='cook';
+ s+=`<path d="M22 102q0-28 28-28t28 28z" fill="${coat?'#fff':o.shirt}" stroke="${coat?'#c3cad6':'none'}" stroke-width="1.5"/>`;
+ if(job=='doctor')s+='<path d="M39 77q0 16 11 16t11-16" fill="none" stroke="#2d2846" stroke-width="2.6"/><circle cx="50" cy="95" r="4" fill="#6b7f92"/><path d="M66 86v8M62 90h8" stroke="#d6383e" stroke-width="3"/>';
+ if(job=='cook')s+='<path d="M41 77l9 7 9-7-2 10-7-3-7 3z" fill="#d6383e"/>';
+ if(job=='king')s+='<path d="M30 80q20 14 40 0l3 6q-23 15-46 0z" fill="#fff" stroke="#c3cad6"/>';
+ s+=`<circle cx="50" cy="52" r="25" fill="${o.skin}"/>`;
+ s+=girl?`<path d="M25 50Q22 24 50 24T75 50Q66 42 60 36 48 46 25 50z" fill="${h}"/>`:old?`<path d="M25 52q-5-10 1-18 4 6 4 14zM75 52q5-10-1-18-4 6-4 14z" fill="${h}"/>`:`<path d="M25 48Q24 25 50 25T75 48Q64 40 50 40T25 48z" fill="${h}"/>`;
+ if(job=='cook')s+='<path d="M33 33V20q-10-3-5-12 6-6 12-1 10-9 20 0 7-5 12 2 4 8-5 11v13z" fill="#fff" stroke="#b9c1cf" stroke-width="2"/>';
+ if(job=='king')s+='<path d="M31 33L28 10l12 10L50 5l10 15 12-10-3 23z" fill="#ffcf33" stroke="#b98500" stroke-width="2" stroke-linejoin="round"/><circle cx="50" cy="25" r="3.5" fill="#d6383e"/>';
+ s+='<ellipse cx="41" cy="52" rx="5.2" ry="6.2" fill="#fff"/><ellipse cx="59" cy="52" rx="5.2" ry="6.2" fill="#fff"/><circle cx="41.5" cy="53" r="3.2" fill="#2d2130"/><circle cx="59.5" cy="53" r="3.2" fill="#2d2130"/>';
+ if(old)s+='<g fill="none" stroke="#2d2846" stroke-width="2"><circle cx="41" cy="52" r="8"/><circle cx="59" cy="52" r="8"/><path d="M49 52h2"/></g>'+(girl?'':'<path d="M37 65q6-6 13-2 7-4 13 2-7 3-13 0-6 3-13 0z" fill="#d5d8e0" stroke="#a9aebb"/>');
+ const m={happy:'<circle cx="33" cy="62" r="4" fill="#f58f92" opacity=".7"/><circle cx="67" cy="62" r="4" fill="#f58f92" opacity=".7"/><path d="M40 65q10 13 20 0z" fill="#8a2f2f"/>',
+  sad:'<path d="M35 42l9-4M65 42l-9-4" stroke="#2d2130" stroke-width="2.6" stroke-linecap="round"/><path d="M41 72q9-9 18 0" fill="none" stroke="#8a2f2f" stroke-width="3.2" stroke-linecap="round"/><path d="M34 60q-5 8 0 10 5-2 0-10z" fill="#3aa0e0"/>',
+  angry:'<path d="M33 39l12 6M67 39l-12 6" stroke="#2d2130" stroke-width="3.6" stroke-linecap="round"/><path d="M41 70h18" stroke="#8a2f2f" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="62" r="5" fill="#e5443f" opacity=".55"/><circle cx="68" cy="62" r="5" fill="#e5443f" opacity=".55"/>'}[o.mood];
+ return s+(old&&!girl?`<g transform="translate(0 3)">${m}</g>`:m)}
+const pic=c=>`<svg viewBox="0 0 100 100" aria-hidden="true">${BG[c.place]}${c.two?`<g transform="translate(-7 25) scale(.74)">${person(c)}</g><g transform="translate(33 25) scale(.74)">${person(c.two)}</g>`:person(c)}</svg>`;
+
+/* ---- deck: 8 different agents every time ---- */
+function make(){
+ const mixed=g>2,J=g==2?['','','','','cook','cook','doctor','doctor']:g>2?['','','','cook','cook','cook','doctor','doctor']:['','','','king','king','cook','cook','doctor'];
+ let r;do{const m=mix(['happy','happy','happy','sad','sad','sad','angry','angry']),p=mix(['at school','at school','at school','at the beach','at the beach','at the beach','at home','at home']),a=mix(['a','a','a','a','a','b','b','b']),j=mix(J);
+  r=m.map((x,i)=>({mood:x,place:p[i],x:a[i],job:j[i]}))}while(new Set(r.map(o=>o.mood+o.place+o.x+o.job)).size<8);
+ const b=mix(BOYS),q=mix(GIRLS),look=()=>({skin:SKIN[Math.random()*4|0],hair:HAIR[Math.random()*4|0],shirt:SHIRT[Math.random()*6|0]});
+ return r.map((o,i)=>{const girl=g==1||mixed&&o.x=='b',age=mixed?'young':o.x=='b'?'old':'young';
+  const c={...o,...look(),girl,age,open:true,name:girl?q[i]:b[i]};
+  if(g==2){c.girl=false;c.two={...o,...look(),girl:true,age};c.name=b[i]+' & '+q[i]}
+  const job=o.job&&(o.job=='king'&&girl?'queen':o.job);
+  c.is=[o.mood,o.place];if(!mixed)c.is.push(age);else c.is.push(girl?'a girl':'a boy');if(job)c.is.push(g==2?job+'s':'a '+job);return c})}
+const topics=()=>{const jobs=g==2?['cooks','doctors']:['a cook','a doctor',...g==0?['a king']:g==1?['a queen']:[]];return['happy','sad','angry','at school','at the beach','at home',...(g>2?['a boy','a girl']:['old','young']),...jobs]};
+const open=()=>deck.filter(c=>c.open);
+const nav=()=>$('nav').innerHTML=CASES.map((c,i)=>`<button data-g="${i}" aria-current="${i==g}">${c.t}<span aria-label="${stars[i]} stars">${'★'.repeat(stars[i])+'☆'.repeat(3-stars[i])}</span></button>`).join('');
+const board=()=>{$('board').className=/close|guess|choose/.test(phase)?'pick':'';$('board').innerHTML=deck.map((c,i)=>`<button class="c ${c.open?'':'shut'} ${c.me?'me':''} ${c.win?'win':''}" data-i="${i}" ${c.open?'':'disabled'} aria-label="${c.open?c.name+': '+c.is.join(', '):'closed card'}">${pic(c)}${c.name}</button>`).join('')};
+
+function start(i){run++;g=i;deck=make();used=[];built=[];topic='';asked=miss=tries=0;need=[];nav();
+ if(g<4){secret=deck[Math.random()*8|0];phase='ask';say(CASES[g].t,he?CASES[g].h:g==3?'You are a secret agent! Ask me questions.':'Ask me questions. Find the secret agent'+(g==2?'s!':'!'));speak(CASES[g].t)}
+ else{phase='choose';say('Choose your secret agent!',he?CASES[4].h:'Tap a card. Then I ask, and you answer.')}
+ board();panel()}
+
+function panel(){const C=CASES[g],P=$('panel');P.hidden=false;
+ if(phase=='ask'){
+  const s=i=>built[i]?`<span class="slot">${built[i]}</span>`:'<span class="slot"></span>';
+  const V=['Am','Is','Are'].map(v=>`<button class="t ${v.toLowerCase()}" data-t="${v}" ${built.includes(v)?'disabled':''}>${v}</button>`).join('')+`<button class="t" data-t="${C.p}" ${built.includes(C.p)?'disabled':''}>${C.p}</button>`;
+  P.innerHTML=`<div id="line">${s(0)}${s(1)}<span class="slot top">${topic}</span>?</div>${topic?`<div class="row">${V}</div>`:''}<div class="row">${topics().map(t=>`<button class="chip" data-c="${t}" aria-pressed="${t==topic}" ${used.includes(t)?'disabled':''}>${t}${hs(t)}</button>`).join('')}</div><div class="row"><button class="big" data-k="guess">I know who!</button></div>`}
+ else if(phase=='guess')P.innerHTML=`<div id="line">${C.v} ${C.p} <span class="slot top"></span>?</div><div class="row">${open().length>1?'<button class="lite" data-k="back">Ask more questions</button>':''}</div>`;
+ else if(phase=='reply')P.innerHTML=`<div class="row">${replies.map(r=>`<button class="t" data-r="${r}">${r}</button>`).join('')}</div>`;
+ else P.hidden=true}
+
+/* ---- the player asks ---- */
+function put(w){built.push(w);panel();if(built.length<2)return;const C=CASES[g];
+ if(built[0]==C.v&&built[1]==C.p)return ask();
+ miss++;const isV=x=>/^(Am|Is|Are)$/.test(x);
+ say('Oops! Try again.',!isV(built[0])?`In a question, the verb is first: ${C.v} ${C.p} …?`:`${C.p} → ${C.v.toLowerCase()}. Ask: ${C.v} ${C.p} …?`,'no');
+ phase='wait';later(()=>{built=[];phase='ask';panel()},1500)}
+function ask(){const C=CASES[g],yes=secret.is.includes(topic);asked++;used.push(topic);phase='close';
+ const a=yes?`Yes, ${C.ans} ${C.y}.`:`No, ${C.ans} ${C.n}.`;
+ need=open().filter(c=>c.is.includes(topic)!=yes);
+ const q=`${C.v} ${C.p} ${topic}?`;speak(q+' ... '+a);
+ say(a,need.length?tell():q+' Nobody to close. Ask again!');
+ if(!need.length)return later(next,1800);
+ board();panel()}
+const tell=()=>he?`סגרו ${need.length} קלפים שלא מתאימים`:`Close ${need.length} card${need.length>1?'s':''}: who is it NOT?`;
+function next(){built=[];topic='';phase='ask';if(open().length==1){phase='guess';say('Only one card!','Tap the card and ask!')}else say('Good! Ask again.',he?'בחרו מילה ושאלו עוד שאלה':'Choose a word and make a question.');board();panel()}
+function tapCard(i){const c=deck[i],el=$('board').children[i],C=CASES[g];if(!c.open)return;
+ if(phase=='close'){if(need.includes(c)){c.open=false;need=need.filter(x=>x!=c);board();if(need.length){$('say2').textContent=tell();$('say2').className=''}else{phase='wait';later(next,500)}}
+  else{miss+=.5;el.classList.add('bad');setTimeout(()=>el.classList.remove('bad'),400);$('say2').textContent=`Keep ${c.name}! Look at the picture.`;$('say2').className='no'}}
+ else if(phase=='guess'){const q=`${C.v} ${C.p} ${c.name.replace('&','and')}?`;
+  if(c==secret){c.win=true;phase='end';speak(q+` ... Yes, ${C.ans} ${C.y}!`);say(`Yes, ${C.ans} ${C.y}!`,q,'ok');board();panel();later(()=>finish(),1500)}
+  else{miss++;c.open=false;phase='ask';speak(q+` ... No, ${C.ans} ${C.n}.`);say(`No, ${C.ans} ${C.n}.`,q+' Ask more questions.','no');if(open().length==1){phase='guess'}board();panel()}}
+ else if(phase=='choose'){secret=c;c.me=true;board();say(`You are ${c.name}. Shhh!`,he?'זה הסוד שלכם. ענו על השאלות של אולי':'It is a secret. Answer my questions!');phase='wait';panel();later(ollie,2000)}}
+
+/* ---- Ollie asks, the player answers ---- */
+let replies=[];
+function ollie(){const o=open();let q;
+ if(o.length==1){topic=o[0].name;q=`Are you ${topic}?`}
+ else{const best=topics().filter(t=>!used.includes(t)).map(t=>[Math.abs(o.filter(c=>c.is.includes(t)).length-o.length/2)+Math.random()*.4,t]).filter(([,t])=>{const k=o.filter(c=>c.is.includes(t)).length;return k&&k<o.length}).sort((a,b)=>a[0]-b[0])[0];topic=best[1];q=`Are you ${topic}?`}
+ replies=mix(['Yes, I am.',"No, I'm not.",mix(['No, I isn\'t.','Yes, I is.','Yes, I are.',"No, I aren't."])[0]]);phase='reply';say(q,he?'הסתכלו על הקלף שלכם וענו':'Look at your card. Answer!');speak(q);panel()}
+function answer(r){const yes=topic==secret.name||secret.is.includes(topic);
+ if(!/I am\.|I'm not/.test(r)){miss++;return $('say2').textContent='I → am. Say: I am, or I\'m not.',$('say2').className='no'}
+ if((r=='Yes, I am.')!=yes){miss++;$('say2').textContent=yes?`Look at your card: you are ${topic}!`:`Look at your card: you aren't ${topic}!`;$('say2').className='no';return}
+ speak(r);if(topic==secret.name){phase='end';secret.win=true;say('I know you!',`You are ${secret.name}!`,'ok');board();panel();return later(()=>finish(),1500)}
+ used.push(topic);const s=open().filter(c=>c.is.includes(topic)!=yes);s.forEach(c=>c.open=false);phase='wait';say('Thank you!',`I close ${s.length} card${s.length==1?'':'s'}.`,'ok');board();panel();later(ollie,1500)}
+
+function finish(){const k=Math.max(1,3-(miss>1.5)-(miss>4||g<4&&asked>6));stars[g]=Math.max(stars[g],k);try{localStorage.agentStars=JSON.stringify(stars)}catch{}nav();
+ const all=stars.every(x=>x);say(all?'You are a super agent!':'Great job, agent!',all?'All 5 cases are closed.':he?'כל הכבוד!':g<4?`Questions: ${asked}`:'Your answers are great.','ok');
+ $('panel').hidden=false;$('panel').innerHTML=`<div id="stars" aria-label="${k} stars">${'★'.repeat(k)+'☆'.repeat(3-k)}</div><div class="row"><button class="lite" data-k="again">Play again</button><button class="big" data-k="next">${CASES[(g+1)%5].t}</button></div>`}
+
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b)start(+b.dataset.g)};
+$('board').onclick=e=>{const b=e.target.closest('.c');if(b)tapCard(+b.dataset.i)};
+$('panel').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+ if(d.c&&phase=='ask'){topic=d.c;built=[];panel()}
+ else if(d.t&&phase=='ask')put(d.t);
+ else if(d.r&&phase=='reply')answer(d.r);
+ else if(d.k=='guess'){phase='guess';say('Who is it?',he?'לחצו על הקלף':'Tap the card.');board();panel()}
+ else if(d.k=='back'){phase='ask';topic='';built=[];board();panel()}
+ else if(d.k=='again')start(g);else if(d.k=='next')start((g+1)%5)};
+$('heb').onclick=()=>{he=!he;$('heb').setAttribute('aria-pressed',he);if(phase=='ask')panel();if(phase=='ask'||phase=='choose')say($('say1').textContent,he?CASES[g].h:g<4?'Choose a word and make a question.':'Tap a card. Then I ask, and you answer.')};
+start(0);
+}
+</script>
+</body></html>
