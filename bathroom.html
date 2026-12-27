@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>In the Bathroom · English with Morah Leah</title>
+<meta name="description" content="Four English vocabulary games set in an illustrated bathroom, with Hebrew translations: find the object, match word pairs, build the word from letters, and tidy a messy room by completing sentences. For beginner English learners. Bright blue and yellow cartoon look; also called a memory game or spelling game.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--deep:#11508a;--ink:#10304f;--sun:#ffd23f;--coral:#e8443f;--ok:#12805c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--deep);color:var(--ink);font:500 17px/1.45 Fredoka,Rubik,Arial,sans-serif;overflow-x:clip}
+main,header{max-width:980px;margin:auto;padding:0 16px}
+h1{margin:0;font-size:clamp(28px,5vw,42px);line-height:1.05;font-weight:700;color:#fff}
+button{font:inherit;color:inherit;border:0;border-radius:14px;min-height:44px;padding:8px 16px;background:#fff;cursor:pointer;touch-action:manipulation}
+button:focus-visible,[role=button]:focus-visible{outline:4px solid var(--coral);outline-offset:2px}
+.main{background:var(--sun);font-weight:600}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 20px;padding-top:18px}
+.home{display:inline-block;padding:8px 0;color:#ffd23f;font-weight:600;text-decoration:none}
+header p{margin:2px 0 0;color:#cfe6fa}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+nav button{padding:8px 4px;background:#0c3d6b;color:#fff;line-height:1.2}
+nav button[aria-current=true]{background:var(--sun);color:var(--ink)}
+nav span{display:block;font-size:15px;letter-spacing:2px;min-height:18px}
+@media(max-width:480px){nav button{font-size:14px}}
+</style>
+<header>
+  <div><a class="home" href="/">← All lessons</a><h1>In the bathroom</h1><p>English with Morah Leah</p></div>
+  <button id="heb" aria-pressed="false" lang="he">עזרה בעברית</button>
+</header>
+<main>
+<nav id="nav" aria-label="Games"></nav>
+
+<style>
+#ask{background:#fff;border-radius:18px;padding:12px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+#q{font-size:clamp(20px,3.4vw,28px);font-weight:600;line-height:1.25;margin:0}
+#sub{margin:0;font-size:16px;color:#3d5a76}
+#say{background:#d9efff;padding:8px 14px}
+#msg{grid-column:1/-1;margin:0;min-height:25px;font-weight:600}
+#msg.ok{color:var(--ok)}#msg.no{color:#b92a26}
+.blank{display:inline-block;min-width:3.2em;border-bottom:4px solid var(--coral);text-align:center;line-height:1.1}
+#opts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0}
+#opts button{font-size:21px;font-weight:600;padding:8px 22px;min-height:52px}
+#opts button:disabled{opacity:.45}
+small.he{display:block;font-size:15px;font-weight:400}
+#room{display:block;width:min(100%,max(340px,(100vh - 350px)*1.48));margin:12px auto 20px;border-radius:18px;background:#8fdbe6}
+#room [data-m],#room [data-n]{transition:opacity .6s}
+.hit{fill:transparent;cursor:pointer}
+.hit.good{fill:#ffd23f88}.hit.bad{fill:#e8443f55}
+</style>
+<section id="ask">
+  <div><p id="q" aria-live="polite"></p><p id="sub" lang="he" dir="rtl"></p></div>
+  <button id="say">Listen</button>
+  <p id="msg" role="status"></p>
+</section>
+<div id="opts"></div>
+
+<svg id="room" viewBox="0 0 800 540" aria-label="A bathroom">
+  <defs>
+    <pattern id="tile" width="50" height="50" patternUnits="userSpaceOnUse"><rect width="50" height="50" fill="#8fdbe6"/><path d="M0 0H50M0 0V50" stroke="#b8ecf3" stroke-width="4"/></pattern>
+    <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eefbff"/><stop offset="1" stop-color="#a9d8f2"/></linearGradient>
+  </defs>
+  <rect width="800" height="400" fill="url(#tile)"/>
+  <rect y="385" width="800" height="155" fill="#f6c9a8"/><rect y="385" width="800" height="14" fill="#fff"/>
+  <path d="M0 440H800M0 490H800" stroke="#eab58f" stroke-width="3"/>
+  <!-- shower -->
+  <g><rect x="22" y="50" width="160" height="380" rx="8" fill="#e4f7ff" opacity=".75"/>
+    <path d="M50 380V95q0-22 22-22h30q18 0 18 18v8" fill="none" stroke="#6b7f92" stroke-width="9" stroke-linecap="round"/>
+    <path d="M88 116h64l-14-20h-36z" fill="#8fa3b5"/>
+    <path d="M98 130l-6 90M112 130l-3 120M126 130l3 105M140 130l7 90" stroke="#3aa0e0" stroke-width="5" stroke-dasharray="14 12" stroke-linecap="round"/>
+    <circle cx="50" cy="270" r="15" fill="#e8443f"/><rect x="14" y="425" width="178" height="26" rx="8" fill="#fff"/><rect x="14" y="441" width="178" height="10" rx="5" fill="#c4d6e4"/>
+    <path d="M22 50H182V428H22Z" fill="none" stroke="#fff" stroke-width="8"/><path d="M150 80L60 330" stroke="#fff" stroke-width="10" opacity=".6"/></g>
+  <!-- bath -->
+  <ellipse cx="325" cy="462" rx="125" ry="9" fill="#d99f78"/>
+  <path d="M232 440l-8 22h22zM418 440l8 22h-22z" fill="#d9a520"/>
+  <g data-n="bath"><circle cx="265" cy="325" r="20" fill="#fff"/><circle cx="292" cy="316" r="26" fill="#f3fbff"/><circle cx="385" cy="322" r="24" fill="#fff"/><circle cx="410" cy="328" r="16" fill="#f3fbff"/>
+    <g><ellipse cx="338" cy="322" rx="32" ry="22" fill="#ffd23f"/><circle cx="350" cy="294" r="20" fill="#ffd23f"/><path d="M367 290l19 6-18 8z" fill="#f08a24"/><circle cx="355" cy="290" r="4" fill="#10304f"/><path d="M318 318q14 14 30 2" fill="none" stroke="#e0aa10" stroke-width="5" stroke-linecap="round"/></g></g>
+  <path d="M205 330H445q0 120-72 120H277q-72 0-72-120z" fill="#fff"/><path d="M400 330H445q0 120-72 120h-30q57-20 57-120z" fill="#d3e3ef"/><rect x="195" y="322" width="260" height="18" rx="9" fill="#fff"/><rect x="195" y="333" width="260" height="7" rx="3" fill="#c4d6e4"/>
+  <path d="M225 325v-34q0-14 14-14h10v12" fill="none" stroke="#6b7f92" stroke-width="9"/>
+  <g data-m="bath" fill="#9a7650"><ellipse cx="260" cy="375" rx="18" ry="11"/><ellipse cx="318" cy="410" rx="24" ry="12"/><ellipse cx="380" cy="370" rx="15" ry="10"/><circle cx="345" cy="370" r="7"/><circle cx="285" cy="430" r="6"/></g>
+  <!-- shelf -->
+  <rect x="215" y="190" width="230" height="16" rx="5" fill="#c97a3d"/><path d="M235 206v18M425 206v18" stroke="#a55f2a" stroke-width="10"/>
+  <!-- soap -->
+  <g><rect x="250" y="112" width="62" height="78" rx="14" fill="#8c5bd6"/><path d="M294 112h4q14 0 14 14v50q0 14-14 14h-4z" fill="#6c3fb4"/><rect x="273" y="90" width="16" height="24" fill="#fff"/><path d="M256 82h38v12h-38q-8 0-8 8v-10q0-10 8-10z" fill="#fff"/><circle cx="278" cy="152" r="17" fill="#fff"/><circle cx="273" cy="148" r="6" fill="#bfe6f7"/><circle cx="285" cy="156" r="4" fill="#bfe6f7"/></g>
+  <!-- toothbrush -->
+  <g data-n="brush"><path d="M392 178L412 78" stroke="#e8443f" stroke-width="11" stroke-linecap="round"/><path d="M404 100l5-28" stroke="#fff" stroke-width="20"/><path d="M404 100l5-28" stroke="#9fd2ef" stroke-width="20" stroke-dasharray="4 3"/><path d="M362 128h60l-7 62h-46z" fill="#ffd23f"/><path d="M405 128h17l-7 62h-14z" fill="#e5b21c"/></g>
+  <!-- mirror -->
+  <rect x="512" y="52" width="136" height="168" rx="60" fill="#c97a3d"/><rect x="524" y="64" width="112" height="144" rx="50" fill="url(#gl)"/><path d="M546 165L608 88M566 180L622 112" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+  <g data-m="mirror" fill="#8a7a5e" opacity=".9"><ellipse cx="560" cy="110" rx="22" ry="14"/><ellipse cx="600" cy="150" rx="26" ry="17"/><ellipse cx="553" cy="175" rx="15" ry="10"/><circle cx="606" cy="98" r="9"/></g>
+  <!-- sink -->
+  <path d="M562 330h40l10 115h-60z" fill="#e8f0f6"/><path d="M588 330h14l10 115h-20z" fill="#c4d6e4"/><path d="M505 300H655q-4 46-48 46H553q-44 0-48-46z" fill="#fff"/><path d="M620 300h35q-4 46-48 46h-20q30-8 33-46z" fill="#d3e3ef"/><rect x="498" y="292" width="164" height="14" rx="7" fill="#fff"/>
+  <path d="M625 294v-36q0-14-14-14h-28v12" fill="none" stroke="#6b7f92" stroke-width="11"/><path d="M577 257h13v38h-13z" fill="#3aa0e0"/><ellipse cx="583" cy="296" rx="26" ry="5" fill="#3aa0e0"/>
+  <!-- towel -->
+  <path d="M684 78H786" stroke="#6b7f92" stroke-width="9" stroke-linecap="round"/>
+  <g data-n="towel"><rect x="696" y="74" width="78" height="120" rx="6" fill="#e8443f"/><rect x="754" y="74" width="20" height="120" rx="6" fill="#c22f2b"/><path d="M696 160h78M696 174h78" stroke="#fff" stroke-width="6"/></g>
+  <!-- toilet -->
+  <rect x="690" y="248" width="98" height="92" rx="10" fill="#fff"/><path d="M768 248h10q10 0 10 10v72q0 10-10 10h-10z" fill="#d3e3ef"/><circle cx="708" cy="264" r="6" fill="#8fa3b5"/><path d="M676 352H788q0 56-44 60l8 40h-52l6-40q-30-12-30-60z" fill="#fff"/><path d="M762 352h26q0 56-44 60l8 40h-18l-4-44q30-10 32-56z" fill="#d3e3ef"/><rect x="668" y="338" width="124" height="18" rx="9" fill="#ffd23f"/>
+  <!-- basket -->
+  <g data-n="toys"><circle cx="485" cy="405" r="19" fill="#e8443f"/><path d="M468 400q17 10 34 0" stroke="#fff" stroke-width="6" fill="none"/><rect x="498" y="390" width="26" height="26" fill="#12805c"/></g>
+  <path d="M458 410h76l-8 50h-60z" fill="#c97a3d"/><path d="M461 426h70M464 442h64" stroke="#e8a263" stroke-width="5"/>
+  <!-- mess -->
+  <g data-m="floor"><path d="M130 505q-20-30 40-28 40-20 80 2 60-4 40 26-20 22-80 14-70 10-80-14z" fill="#3aa0e0"/><path d="M165 494q30-10 60-4" stroke="#c8ecff" stroke-width="6" fill="none" stroke-linecap="round"/></g>
+  <g data-m="towel"><path d="M320 515q-8-30 28-36 18-20 46-6 40-4 40 24 14 24-22 24h-72q-16 2-20-6z" fill="#e8443f"/><path d="M345 505q14-24 40-18M392 512q4-18 24-20" stroke="#fff" stroke-width="5" fill="none"/></g>
+  <g data-m="toys"><circle cx="50" cy="492" r="24" fill="#e8443f"/><path d="M28 486q22 12 44 0" stroke="#fff" stroke-width="7" fill="none"/><rect x="85" y="484" width="30" height="30" fill="#12805c"/><rect x="725" y="482" width="32" height="32" fill="#8c5bd6"/></g>
+  <g data-m="brush"><path d="M520 505L625 485" stroke="#e8443f" stroke-width="11" stroke-linecap="round"/><path d="M612 482l28-6" stroke="#9fd2ef" stroke-width="20" stroke-dasharray="4 3"/></g>
+  <g data-n="end" fill="#fff"><path id="s" d="M470 60l6 18 18 6-18 6-6 18-6-18-18-6 18-6z"/><use href="#s" x="-270" y="190"/><use href="#s" x="190" y="150"/><use href="#s" x="-90" y="220"/><use href="#s" x="210" y="-30"/></g>
+  <g id="hits"></g>
+</svg>
+
+<style>
+#cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 24px}
+#cards button{min-height:clamp(80px,12.5vh,130px);padding:4px;font-size:clamp(17px,2.6vw,25px);font-weight:600;background:#2f8fd8;color:transparent;overflow-wrap:normal}
+#cards button::before{content:"";display:block;width:34px;height:34px;margin:auto;border-radius:50%;border:6px solid #a5d6fb}
+#cards .up{background:#fff;color:var(--ink)}#cards .up.h{background:#fff3c4}#cards .up::before{display:none}
+#cards .done{background:#c9f0dd;color:#0b5a40}
+@media(max-width:560px){#cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#slots,#letters{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px 0}
+#slots b{width:clamp(28px,8vw,56px);height:60px;border-radius:10px;background:#0c3d6b;color:#fff;font-size:30px;display:grid;place-items:center}
+#slots b.sp{background:none;width:14px}#slots.no b{background:#b92a26}#slots.ok b{background:var(--ok)}
+#letters button{width:54px;height:56px;padding:0;font-size:28px;font-weight:600;background:var(--sun)}
+#letters button:disabled{opacity:.25}
+.row{display:flex;gap:10px;justify-content:center;margin-bottom:24px}
+#end{background:var(--sun);border-radius:18px;padding:22px;text-align:center;margin:14px 0}
+#end p{margin:4px 0 14px}#end .st{font-size:46px;line-height:1;letter-spacing:6px}
+</style>
+<div id="cards"></div>
+<div id="spell"><div id="slots"></div><div id="letters"></div><div class="row"><button id="undo">Delete</button><button id="hint">Help me</button></div></div>
+<div id="end"><div class="st" id="est"></div><p id="et"></p><button id="again">Play again</button> <button id="next">Next game</button></div>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const W={bathroom:'חדר אמבטיה',clean:'לנקות',dry:'יבש',mirror:'מראה',wash:'לרחוץ',water:'מים',wet:'רטוב',bath:'אמבטיה',hang:'לתלות','put away':'לשים במקום',really:'מאוד, ממש',shower:'מקלחת',soap:'סבון',toilet:'אסלה',toothbrush:'מברשת שיניים',towel:'מגבת',tidy:'מסודר'};
+const H={shower:[14,46,178,406],bath:[196,270,262,190],soap:[232,72,100,132],toothbrush:[340,62,104,142],mirror:[506,46,148,180],water:[530,232,130,92],towel:[680,60,112,142],toilet:[664,244,130,212]};
+const CLUE=[['You brush your teeth with it.','toothbrush'],['You look at your face in it.','mirror'],['You use it when you are wet.','towel'],['You wash your hands with water and this.','soap']];
+const STEPS=[
+ ['The towel is on the floor. Please ___ the towel.','hang',['wet','mirror'],'towel'],
+ ['There is water on the floor. The floor is ___.','wet',['tidy','dry'],'floor'],
+ ['Now the floor is not wet. It is ___.','dry',['soap','water'],''],
+ ['The mirror is dirty. Please ___ it.','clean',['hang','put away'],'mirror'],
+ ['There are toys on the floor. Please ___ the toys.','put away',['shower','really'],'toys'],
+ ['Your toothbrush is on the floor! Please ___ it with water.','wash',['hang','tidy'],'brush'],
+ ['Oh no! The bath is ___ dirty!','really',['towel','hang'],'bath'],
+ ['Good job! Everything is in its place. The bathroom is ___.','tidy',['wet','toilet'],'end']];
+const G=[['Find it','מצאו את החפץ בתמונה'],['Match','מצאו זוגות: מילה באנגלית ותרגום'],['Spell','בנו את המילה מהאותיות'],['Tidy up','השלימו את המשפט וסדרו את חדר האמבטיה']];
+const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let stars=[0,0,0,0],g=0,he=false,n=0,miss=0,list=[],busy=false,said='',run=0,typed=[],tiles=[],open=[];
+try{const s=JSON.parse(localStorage.bathStars);if(Array.isArray(s)&&s.length==4)stars=s.map(x=>+x||0)}catch{}
+const later=(f,t)=>{const r=run;setTimeout(()=>r==run&&f(),t)};
+const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.8;speechSynthesis.speak(u)}catch{}};
+const msg=(t,c='')=>{$('msg').textContent=t;$('msg').className=c};
+const heb=w=>he?`<small class="he" lang="he" dir="rtl">${W[w]}</small>`:'';
+const st=k=>'★'.repeat(k)+'☆'.repeat(3-k);
+const nav=()=>{$('nav').innerHTML=G.map((x,i)=>`<button data-g="${i}" aria-current="${i==g}">${x[0]}<span aria-label="${stars[i]} stars">${st(stars[i])}</span></button>`).join('')};
+const room=done=>{document.querySelectorAll('[data-m]').forEach(e=>e.style.opacity=done.includes(e.dataset.m)?0:1);document.querySelectorAll('[data-n]').forEach(e=>e.style.opacity=done.includes(e.dataset.n)?1:0)};
+const show=(...ids)=>['ask','opts','room','cards','spell','end','say'].forEach(i=>$(i).toggleAttribute('hidden',!ids.includes(i)));
+const ALL=['towel','floor','mirror','toys','brush','bath'];
+
+function start(i){run++;g=i;n=miss=0;busy=false;msg('');nav();$('sub').textContent=G[g][1];$('hits').innerHTML='';
+  if(g==0){show('ask','room','say');room(ALL);list=[...mix(Object.keys(H)).map(w=>['Find: '+w,w]),...mix(CLUE)];
+    $('hits').innerHTML=mix(Object.keys(H)).map(w=>{const[x,y,a,b]=H[w];return`<rect class="hit" rx="14" tabindex="0" role="button" aria-label="${w}" data-w="${w}" x="${x}" y="${y}" width="${a}" height="${b}"/>`}).join('');find()}
+  if(g==1){show('ask','cards');open=[];list=mix(Object.keys(W)).slice(0,6);$('q').textContent='Find the pairs';
+    $('cards').innerHTML=mix(list.flatMap(w=>[[w,0],[w,1]])).map(([w,h])=>`<button data-w="${w}" data-h="${h}" aria-label="Card">${h?`<span lang="he" dir="rtl">${W[w]}</span>`:w}</button>`).join('')}
+  if(g==2){show('ask','spell','say');list=mix(Object.keys(W)).slice(0,8);spell()}
+  if(g==3){show('ask','opts','room','say');room([]);step()}
+}
+function find(){if(n==list.length)return finish(n);busy=false;msg(`${n+1} / ${list.length}`);const[t,w]=list[n];$('q').innerHTML=t+(t.startsWith('Find')?heb(w):'');said=t.replace('Find: ','Find the ');}
+function hit(e){const w=e.dataset?.w;if(!w||busy||g)return;const[,a]=list[n];
+  if(w==a){busy=true;e.classList.add('good');msg('Yes! '+w,'ok');say(w);later(()=>{e.classList.remove('good');n++;find()},1200)}
+  else{miss++;e.classList.add('bad');msg(`This is "${w}". Try again!`,'no');later(()=>e.classList.remove('bad'),700)}}
+$('hits').onclick=e=>hit(e.target);$('hits').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();hit(e.target)}};
+
+$('cards').onclick=e=>{const c=e.target.closest('button');if(!c||busy||c.classList.contains('up'))return;
+  c.className='up'+(+c.dataset.h?' h':'');c.setAttribute('aria-label',c.textContent);if(!+c.dataset.h)say(c.dataset.w);open.push(c);if(open.length<2)return;
+  const[a,b]=open;open=[];
+  if(a.dataset.w==b.dataset.w){a.classList.add('done');b.classList.add('done');n++;msg(`${a.dataset.w} = ${W[a.dataset.w]}`,'ok');if(n==6)later(()=>finish(6),1200)}
+  else{busy=true;miss+=.34;msg('Not a pair. Try again!','no');later(()=>{for(const x of[a,b]){x.className='';x.setAttribute('aria-label','Card')}busy=false},1200)}};
+
+function spell(){if(n==list.length)return finish(n);busy=false;typed=[];const w=list[n];said=w;tiles=mix(w.replace(' ',''));$('q').innerHTML=`<span lang="he" dir="rtl">${W[w]}</span>`;msg(`${n+1} / ${list.length}`);draw()}
+function draw(c=''){const w=list[n];let k=0;$('slots').className=c;$('slots').innerHTML=[...w].map(l=>l==' '?'<b class="sp"></b>':`<b>${typed[k]!=null?tiles[typed[k++]]:(k++,'')}</b>`).join('');$('letters').innerHTML=tiles.map((l,i)=>`<button data-i="${i}" ${typed.includes(i)?'disabled':''}>${l}</button>`).join('')}
+function put(i){if(busy||typed.includes(i))return;typed.push(i);draw();const w=list[n].replace(' ','');if(typed.length<w.length)return;
+  busy=true;if(typed.map(i=>tiles[i]).join('')==w){draw('ok');msg('Yes! '+list[n],'ok');say(list[n]);later(()=>{n++;spell()},1500)}
+  else{miss++;draw('no');msg('Almost! Try again.','no');later(()=>{let k=0;while(tiles[typed[k]]==w[k])k++;typed.length=k;busy=false;draw()},1000)}}
+$('letters').onclick=e=>{const b=e.target.closest('button');if(b)put(+b.dataset.i)};
+$('undo').onclick=()=>{if(!busy){typed.pop();draw()}};
+$('hint').onclick=()=>{if(busy)return;const w=list[n].replace(' ','');let k=0;while(k<typed.length&&tiles[typed[k]]==w[k])k++;typed.length=k;miss+=.5;const i=tiles.findIndex((l,j)=>l==w[k]&&!typed.includes(j));put(i)};
+addEventListener('keydown',e=>{if(g!=2||busy||$('spell').hidden||e.ctrlKey||e.metaKey)return;if(e.key=='Backspace')$('undo').click();const i=tiles.findIndex((l,j)=>l==e.key.toLowerCase()&&!typed.includes(j));if(i>=0)put(i)});
+
+function step(){if(n==STEPS.length)return finish(n);busy=false;const[t,a,o]=STEPS[n];said=t.replace('___','... ');$('q').innerHTML=t.replace('___','<span class="blank">&nbsp;</span>');msg(`${n+1} / ${STEPS.length}`);list=mix([a,...o]);opts()}
+function opts(){$('opts').innerHTML=list.map(w=>`<button data-w="${w}">${w}${heb(w)}</button>`).join('')}
+$('opts').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;const[t,a]=STEPS[n];
+  if(b.dataset.w!=a){miss++;b.disabled=true;return msg('Not this word. Try again!','no')}
+  busy=true;$('q').innerHTML=t.replace('___',`<span class="blank">${a}</span>`);msg('Yes!','ok');say(t.replace('___',a));
+  const d=STEPS.slice(0,n+1).map(s=>s[3]);room(d);later(()=>{n++;step()},n==7?4200:3400)};
+
+function finish(){const k=miss<=2?3:miss<=5?2:1;stars[g]=Math.max(stars[g],k);try{localStorage.bathStars=JSON.stringify(stars)}catch{}nav();
+  show(...(g==3?['room','end']:['end']));$('hits').innerHTML='';$('est').textContent=st(k);$('et').textContent=stars.every(x=>x)?'Great job! You finished all four games.':'Great job!';$('next').textContent='Next: '+G[(g+1)%4][0];(g==3?$('room').before($('end')):0)}
+$('again').onclick=()=>start(g);$('next').onclick=()=>start((g+1)%4);
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b)start(+b.dataset.g)};
+$('say').onclick=()=>say(said);
+$('heb').onclick=()=>{he=!he;$('heb').setAttribute('aria-pressed',he);$('heb').className=he?'main':'';if(g==0&&!$('room').hidden&&n<list.length){const[t,w]=list[n];$('q').innerHTML=t+(t.startsWith('Find')?heb(w):'')}if(g==3&&!busy&&!$('opts').hidden)opts()};
+const boot=d=>{if(Array.isArray(d?.stars))stars=d.stars;start(d?.g|0)};
+boot();
+}
+</script>
+</body>
+</html>

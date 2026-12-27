@@ -3,6 +3,13 @@
 # icon can be: hanukkah, bag, house, letters, book, star
 # group: which section the game is in (see groups.yml). No group line = "More games".
 
+- title: In the Bathroom
+  group: grade6
+  url: /bathroom
+  text: "17 bathroom words: find, match, spell, then tidy up the messy bathroom!"
+  color: "#11508a"
+  icon: house
+
 - title: Healthy Eater Challenge
   group: grade7
   url: /healthy-eater
