@@ -3,6 +3,13 @@
 # icon can be: hanukkah, bag, house, letters, book, star
 # group: which section the game is in (see groups.yml). No group line = "More games".
 
+- title: Smart Shopper
+  group: grade8
+  url: /smart-shopper
+  text: "13 words: ad, author, certain, contract, danger, deal, email, get it back, notice, promise, shopping, total, unpleasant."
+  color: "#c2410c"
+  icon: bag
+
 - title: "Secret Agents: Who is it?"
   group: grade6
   url: /agents
